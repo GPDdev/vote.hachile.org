@@ -1,23 +1,10 @@
+import { m } from './i18n.js';
+
 const local = ['localhost', '127.0.0.1'].includes(location.hostname);
 const endpoint = local ? 'http://' + location.hostname + ':8787' : 'https://vote-api.hachile.org';
 const storageKey = id => 'vote:poll:' + id;
-const messages = {
-  invalid_title: '标题长度应为 1 至 100 个字符。',
-  invalid_description: '描述最多 1000 个字符。',
-  invalid_options: '请填写 2 至 20 个不同的选项，每项最多 100 个字符。',
-  invalid_choices: '请选择有效的投票选项。',
-  invalid_deadline: '截止时间已过，请重新设置。',
-  already_voted: '此浏览器已经参与过本次投票。',
-  poll_closed: '投票已结束。',
-  forbidden: '管理凭据无效，请在创建投票的浏览器中操作。',
-  not_found: '这场投票不存在或已被删除。',
-  rate_limited: '操作过于频繁，请稍后再试。',
-  storage: '请开启浏览器的网站存储权限，以保存投票凭据。',
-  id_conflict: '创建信息有变化，请重新提交。'
-};
-
 function failure(code) {
-  const error = new Error(messages[code] || '暂时无法连接投票服务，请稍后重试。');
+  const error = new Error(m.errors[code] || m.errors.network);
   error.code = code;
   return error;
 }

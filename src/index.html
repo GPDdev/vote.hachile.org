@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6950ee">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="{{meta}}">
+  <title>{{start}} | Hachile Vote</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try { if (localStorage.getItem('vote:theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+  </script>
+  <script type="application/json" id="messages">{{messages}}</script>
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap head">
+      <a class="brand" href="#create"><img src="/mark.svg" width="42" height="42" alt=""><span>Hachile <b>Vote</b></span></a>
+      <nav aria-label="{{nav}}">
+        <a href="#create" id="nav-create" aria-current="page"><i data-icon="SquarePen"></i>{{start}}</a>
+        <a href="#mine" id="nav-mine"><i data-icon="History"></i>{{mine}}</a>
+      </nav>
+      <div class="toolbar">
+        <label class="language" title="{{language}}">
+          <i data-icon="Globe"></i>
+          <span aria-hidden="true">{{languageName}}</span>
+          <i data-icon="ChevronDown"></i>
+          <select id="language" aria-label="{{language}}" autocomplete="off">
+            {{languages}}
+          </select>
+        </label>
+        <button class="plain" id="help" aria-label="{{help}}"><i data-icon="CircleHelp"></i><span>{{help}}</span></button>
+        <span class="rule"></span>
+        <button class="plain icon-btn" id="theme" aria-label="{{dark}}"><i data-icon="Moon"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="create" class="workspace">
+      <form id="composer" class="panel" novalidate>
+        <div class="form-head">
+          <h1>{{create}}<span class="rays" aria-hidden="true"></span></h1>
+          <button type="button" class="template-btn" id="templates"><i data-icon="LayoutTemplate"></i>{{templateBtn}}<i data-icon="ChevronDown"></i></button>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <label for="title">{{title}} <span class="required">*</span></label>
+            <button type="button" class="text-action" id="add-description" aria-expanded="false" aria-controls="description"><i data-icon="Plus"></i>{{addDesc}}</button>
+          </div>
+          <div class="input-row">
+            <input id="title" name="title" required maxlength="100" placeholder="{{example}}" autocomplete="off">
+            <span class="counter" id="title-length">0 / 100</span>
+          </div>
+          <textarea id="description" rows="3" maxlength="1000" placeholder="{{descHint}}" aria-label="{{desc}}" hidden></textarea>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <span id="choices-label" class="label">{{choices}} <span class="required">*</span></span>
+            <div class="segment" role="group" aria-label="{{mode}}">
+              <button type="button" aria-pressed="true" id="single"><i data-icon="CircleCheckBig"></i>{{single}}</button>
+              <button type="button" aria-pressed="false" id="multiple"><i data-icon="SquareCheckBig"></i>{{multi}}</button>
+            </div>
+          </div>
+          <div id="options" role="group" aria-labelledby="choices-label"></div>
+          <div class="option-actions">
+            <button type="button" id="add-option"><i data-icon="Plus"></i>{{addOption}}</button>
+            <button type="button" id="bulk"><i data-icon="ListPlus"></i>{{bulk}}</button>
+          </div>
+          <div id="limit-row" class="setting" hidden>
+            <label for="limit"><i data-icon="ListChecks"></i>{{max}}</label>
+            <div class="select"><select id="limit" aria-label="{{max}}"></select><i data-icon="ChevronDown"></i></div>
+          </div>
+        </div>
+        <div class="settings">
+          <div class="setting">
+            <label for="deadline"><i data-icon="Clock3"></i>{{deadline}}</label>
+            <div class="select"><select id="deadline">
+              <option value="0">{{unlimited}}</option>
+              <option value="1">{{hour}}</option>
+              <option value="24">{{day}}</option>
+              <option value="72">{{threeDays}}</option>
+              <option value="168">{{week}}</option>
+              <option value="custom">{{custom}}</option>
+            </select><i data-icon="ChevronDown"></i></div>
+          </div>
+          <input type="datetime-local" id="custom-time" aria-label="{{customLabel}}" hidden>
+          <div class="setting">
+            <label for="visibility"><i data-icon="ChartNoAxesColumn"></i>{{visibility}}</label>
+            <div class="select"><select id="visibility">
+              <option value="live">{{live}}</option>
+              <option value="end">{{after}}</option>
+            </select><i data-icon="ChevronDown"></i></div>
+          </div>
+        </div>
+        <p class="small warning">{{warning}} <button type="button" id="vote-notice" aria-controls="vote-terms">{{terms}}</button></p>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="primary" id="publish"><i data-icon="Send"></i>{{publish}}</button>
+          <button type="button" id="reset" class="secondary"><i data-icon="RotateCcw"></i>{{reset}}</button>
+        </div>
+      </form>
+      <aside class="preview" id="preview" aria-label="{{preview}}">
+        <div class="preview-heading">
+          <h2><i data-icon="Eye"></i>{{preview}}</h2>
+          <button type="button" class="icon-btn" id="expand" aria-label="{{expand}}" title="{{expand}}"><i data-icon="Maximize2"></i></button>
+        </div>
+        <div class="preview-art"><img src="/ballot.webp" width="780" height="520" fetchpriority="high" alt=""></div>
+        <div class="ballot" id="sample"></div>
+        <p class="preview-note"><i data-icon="ShieldCheck"></i>{{previewNote}}</p>
+      </aside>
+    </div>
+    <section id="mine" class="panel narrow" aria-label="{{mine}}" hidden></section>
+    <section id="poll" class="narrow" aria-label="{{poll}}" hidden></section>
+    <noscript>{{noscript}}</noscript>
+  </main>
+  <details class="wrap" id="vote-terms">
+    <summary>{{privacyTitle}}</summary>
+    <p>{{policyContent}}</p>
+    <p>{{policyStorage}}</p>
+    <p>{{policyControl}}</p>
+    <p>{{report}}</p>
+  </details>
+  <footer class="wrap">© 2026 Hachile Vote</footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button id="dismiss" class="icon-btn" type="button" aria-label="{{close}}"><i data-icon="X"></i></button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

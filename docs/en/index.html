@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6950ee">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Create an anonymous poll with Hachile Vote. Allow one or more choices, set a deadline, decide when to show results and share the link with your group.">
+  <title>New poll | Hachile Vote</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try { if (localStorage.getItem('vote:theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+  </script>
+  <script type="application/json" id="messages">{"language":"Language","meta":"Create an anonymous poll with Hachile Vote. Allow one or more choices, set a deadline, decide when to show results and share the link with your group.","nav":"Main navigation","start":"New poll","mine":"My polls","help":"Help","dark":"Switch to dark mode","light":"Switch to light mode","create":"Create a poll","templateBtn":"Use template","title":"Poll title","addDesc":"Add description","hideDesc":"Hide description","editDesc":"Edit description","example":"Any weekend plans?","descHint":"Add context or instructions (optional)","desc":"Poll description","choices":"Options","mode":"Voting mode","single":"Single","multi":"Multiple","addOption":"Add option","bulk":"Bulk add","max":"Max choices","deadline":"Deadline","unlimited":"No deadline","hour":"In 1 hour","day":"In 1 day","threeDays":"In 3 days","week":"In 7 days","custom":"Custom","customLabel":"Custom deadline (local time)","visibility":"Show results","live":"Live","after":"After closing","publish":"Create and share","reset":"Reset","preview":"Live preview","expand":"Expand preview","previewNote":"Votes in this preview won’t count","poll":"Poll details","noscript":"Enable JavaScript to create polls and vote.","close":"Close","cancel":"Cancel","multiLimit":"Choose up to {n}","ends":"Closes {time}","noEnd":"No deadline","anonymous":"Anonymous","submit":"Submit vote","maxError":"Choose up to {n} options.","option":"Option {n}","reorder":"Drag or use the arrow keys to move option {n}","remove":"Remove option {n}","anyLimit":"No limit","limitCount":"{n} options","drag":"Drag or use the up and down arrow keys to reorder","trialDone":"Test vote submitted. It won’t count toward the results.","trialAgain":"Try again","hidden":"Results will appear when the poll closes.","noTitle":"Enter a poll title.","duplicate":"Two options are the same. Change one or remove it.","tooFew":"Enter at least two different options.","future":"Choose a deadline in the future.","bulkHint":"One option per line, up to 20","bulkLabel":"List of options","bulkInfo":"Existing options stay in place. Blank lines and duplicates are skipped.","bulkEmpty":"Enter at least one new option.","tooMany":"A poll can have up to 20 options in total.","tooLong":"Each option can have up to 100 characters.","bulkTitle":"Add multiple options","useTemplate":"Use this template?","replaceDraft":"The template will replace your draft and its settings.","chooseTemplate":"Choose a template","resetPoll":"Reset this poll?","resetInfo":"This will clear your draft and restore the default settings.","resetConfirm":"Reset poll","pollPreview":"Poll preview","trialInfo":"Test votes won’t count toward the results.","creating":"Creating…","pollLink":"Poll link","copy":"Copy link","copied":"Poll link copied","copyManual":"Copy the link above manually","share":"Share","intro":"Send the link to your group. Anyone with the link can vote.","created":"Poll created","sharePoll":"Share poll","myCreated":"Created","myVoted":"Voted in","historyHint":"Only polls saved in this browser appear here.","emptyCreated":"You haven’t created any polls yet","emptyVoted":"You haven’t voted in any polls yet","pending":"Pending","closed":"Closed","open":"Open","check":"Open to check whether the poll was created","createdAt":"Created {time}","final":"Final results","results":"Results","participants":"{n} voters","participantsOne":"{n} voter","selected":"You chose “{choices}”","yourChoice":"Your choice","votes":"{n} votes ({percent})","votesOne":"{n} vote ({percent})","percentInfo":"Each percentage shows the share of voters who picked that option. With multiple choices, the total can exceed 100%.","deleted":"Poll deleted","endPoll":"Close poll","endConfirm":"Close the poll early?","endInfo":"Voting will stop, and anyone with the link will see the final results.","deletePoll":"Delete poll","deleteConfirm":"Delete this poll?","deleteInfo":"This will permanently delete the poll and all votes. The link will stop working.","deleteForever":"Delete permanently","voted":"You’ve voted in this poll","back":"Back to voting","success":"Vote recorded","waitResults":"{participants}. Results will appear when the poll closes.","viewResults":"View results ({participants})","retry":"Reload","newPoll":"Create a new poll","badLink":"Invalid poll link","opening":"Opening poll…","errors":{"invalid_title":"Enter a title between 1 and 100 characters long.","invalid_description":"The description can have up to 1,000 characters.","invalid_options":"Enter 2 to 20 different options, up to 100 characters each.","invalid_choices":"Select valid options to vote.","invalid_deadline":"The deadline has passed. Choose a new one.","already_voted":"A vote has already been cast in this browser.","poll_closed":"This poll has closed.","forbidden":"You don’t have access to manage this poll. Use the browser you created it in.","not_found":"This poll doesn’t exist or has been deleted.","rate_limited":"Too many requests. Please try again later.","storage":"Allow this site to store data in your browser so it can save your voting credentials.","id_conflict":"The poll details have changed. Please submit again.","network":"Couldn’t connect to the voting service. Please try again later."},"faq":[["How do I start a poll?","Enter a title and at least two different options. Choose whether people can pick one option or several. Create the poll, then copy the link and send it to your group. Anyone with the link can open the poll and forward it."],["Do I need to sign in?","No sign-in or name is required. Your browser saves a voting key that lets you vote once per poll. You can’t change your vote after submitting it. Switching devices, using a private window or clearing browser data makes you appear as a new voter."],["Who can see the results?","With live results, anyone with the link can see vote totals. If you choose to show results after closing, everyone, including the creator, sees only the number of voters until then. In polls with multiple choices, each percentage is based on the number of voters."],["How do I find and manage my polls?","Open “My polls” in the browser you used to create the poll. You can copy its link, close it early or delete it permanently. Only that browser holds your management key. Clearing site data removes your access to these controls."],["How do deadlines work?","You set a custom deadline in your device’s time zone. Each voter sees it in their own local time. If you leave the deadline open, you can close the poll manually."]],"templates":[{"name":"Team outing","title":"What should we do this weekend?","options":["Camping trip","Board game night","Escape room"]},{"name":"Meeting time","title":"When are you free to meet?","options":["Friday evening","Saturday morning","Saturday afternoon","Sunday evening"]},{"name":"Group dinner","title":"What should we have for dinner tonight?","options":["Hot pot","Barbecue","Home cooking"]},{"name":"Community proposal","title":"Should we adopt this proposal?","options":["In favor","Against","Abstain"]}],"warning":"Anyone with the link can view and forward the poll. Please don’t enter sensitive information.","terms":"Terms of use and privacy notice","privacyTitle":"Terms of use and privacy notice for polls","policyContent":"Use this tool to gather opinions on everyday matters. Only post content you have permission to share. Don’t collect private information in questions, options or descriptions. Anyone can forward the poll link, so treat the poll as public information.","policyStorage":"You don’t need to provide a name. The server stores ballots and credential hashes for each poll. Guest credentials and history are stored in your browser. Switching devices or clearing site data may allow someone to vote more than once. The results are unsuitable for formal votes that require identity verification.","policyControl":"You can’t change your vote after submitting it. Anyone with the link can view the combined results at the time set by the poll creator. Creators can close their polls early or delete them under “My polls”. Clearing browser data removes your management key without automatically deleting the records on the server.","report":"To report a poll or request its removal, send the poll link and your reason to the {contact}. Don’t send your browser credentials.","contact":"site maintainer"}</script>
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap head">
+      <a class="brand" href="#create"><img src="/mark.svg" width="42" height="42" alt=""><span>Hachile <b>Vote</b></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#create" id="nav-create" aria-current="page"><i data-icon="SquarePen"></i>New poll</a>
+        <a href="#mine" id="nav-mine"><i data-icon="History"></i>My polls</a>
+      </nav>
+      <div class="toolbar">
+        <label class="language" title="Language">
+          <i data-icon="Globe"></i>
+          <span aria-hidden="true">English</span>
+          <i data-icon="ChevronDown"></i>
+          <select id="language" aria-label="Language" autocomplete="off">
+            <option lang="zh-CN" value="/">简体中文</option>
+            <option lang="zh-TW" value="/fz/">繁體中文</option>
+            <option lang="en" value="/en/" selected>English</option>
+            <option lang="ja" value="/ja/">日本語</option>
+            <option lang="ko" value="/ko/">한국어</option>
+            <option lang="de" value="/de/">Deutsch</option>
+            <option lang="fr" value="/fr/">Français</option>
+            <option lang="it" value="/it/">Italiano</option>
+          </select>
+        </label>
+        <button class="plain" id="help" aria-label="Help"><i data-icon="CircleHelp"></i><span>Help</span></button>
+        <span class="rule"></span>
+        <button class="plain icon-btn" id="theme" aria-label="Switch to dark mode"><i data-icon="Moon"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="create" class="workspace">
+      <form id="composer" class="panel" novalidate>
+        <div class="form-head">
+          <h1>Create a poll<span class="rays" aria-hidden="true"></span></h1>
+          <button type="button" class="template-btn" id="templates"><i data-icon="LayoutTemplate"></i>Use template<i data-icon="ChevronDown"></i></button>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <label for="title">Poll title <span class="required">*</span></label>
+            <button type="button" class="text-action" id="add-description" aria-expanded="false" aria-controls="description"><i data-icon="Plus"></i>Add description</button>
+          </div>
+          <div class="input-row">
+            <input id="title" name="title" required maxlength="100" placeholder="Any weekend plans?" autocomplete="off">
+            <span class="counter" id="title-length">0 / 100</span>
+          </div>
+          <textarea id="description" rows="3" maxlength="1000" placeholder="Add context or instructions (optional)" aria-label="Poll description" hidden></textarea>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <span id="choices-label" class="label">Options <span class="required">*</span></span>
+            <div class="segment" role="group" aria-label="Voting mode">
+              <button type="button" aria-pressed="true" id="single"><i data-icon="CircleCheckBig"></i>Single</button>
+              <button type="button" aria-pressed="false" id="multiple"><i data-icon="SquareCheckBig"></i>Multiple</button>
+            </div>
+          </div>
+          <div id="options" role="group" aria-labelledby="choices-label"></div>
+          <div class="option-actions">
+            <button type="button" id="add-option"><i data-icon="Plus"></i>Add option</button>
+            <button type="button" id="bulk"><i data-icon="ListPlus"></i>Bulk add</button>
+          </div>
+          <div id="limit-row" class="setting" hidden>
+            <label for="limit"><i data-icon="ListChecks"></i>Max choices</label>
+            <div class="select"><select id="limit" aria-label="Max choices"></select><i data-icon="ChevronDown"></i></div>
+          </div>
+        </div>
+        <div class="settings">
+          <div class="setting">
+            <label for="deadline"><i data-icon="Clock3"></i>Deadline</label>
+            <div class="select"><select id="deadline">
+              <option value="0">No deadline</option>
+              <option value="1">In 1 hour</option>
+              <option value="24">In 1 day</option>
+              <option value="72">In 3 days</option>
+              <option value="168">In 7 days</option>
+              <option value="custom">Custom</option>
+            </select><i data-icon="ChevronDown"></i></div>
+          </div>
+          <input type="datetime-local" id="custom-time" aria-label="Custom deadline (local time)" hidden>
+          <div class="setting">
+            <label for="visibility"><i data-icon="ChartNoAxesColumn"></i>Show results</label>
+            <div class="select"><select id="visibility">
+              <option value="live">Live</option>
+              <option value="end">After closing</option>
+            </select><i data-icon="ChevronDown"></i></div>
+          </div>
+        </div>
+        <p class="small warning">Anyone with the link can view and forward the poll. Please don’t enter sensitive information. <button type="button" id="vote-notice" aria-controls="vote-terms">Terms of use and privacy notice</button></p>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="primary" id="publish"><i data-icon="Send"></i>Create and share</button>
+          <button type="button" id="reset" class="secondary"><i data-icon="RotateCcw"></i>Reset</button>
+        </div>
+      </form>
+      <aside class="preview" id="preview" aria-label="Live preview">
+        <div class="preview-heading">
+          <h2><i data-icon="Eye"></i>Live preview</h2>
+          <button type="button" class="icon-btn" id="expand" aria-label="Expand preview" title="Expand preview"><i data-icon="Maximize2"></i></button>
+        </div>
+        <div class="preview-art"><img src="/ballot.webp" width="780" height="520" fetchpriority="high" alt=""></div>
+        <div class="ballot" id="sample"></div>
+        <p class="preview-note"><i data-icon="ShieldCheck"></i>Votes in this preview won’t count</p>
+      </aside>
+    </div>
+    <section id="mine" class="panel narrow" aria-label="My polls" hidden></section>
+    <section id="poll" class="narrow" aria-label="Poll details" hidden></section>
+    <noscript>Enable JavaScript to create polls and vote.</noscript>
+  </main>
+  <details class="wrap" id="vote-terms">
+    <summary>Terms of use and privacy notice for polls</summary>
+    <p>Use this tool to gather opinions on everyday matters. Only post content you have permission to share. Don’t collect private information in questions, options or descriptions. Anyone can forward the poll link, so treat the poll as public information.</p>
+    <p>You don’t need to provide a name. The server stores ballots and credential hashes for each poll. Guest credentials and history are stored in your browser. Switching devices or clearing site data may allow someone to vote more than once. The results are unsuitable for formal votes that require identity verification.</p>
+    <p>You can’t change your vote after submitting it. Anyone with the link can view the combined results at the time set by the poll creator. Creators can close their polls early or delete them under “My polls”. Clearing browser data removes your management key without automatically deleting the records on the server.</p>
+    <p>To report a poll or request its removal, send the poll link and your reason to the <a href="mailto:hejiale.ai@outlook.com">site maintainer</a>. Don’t send your browser credentials.</p>
+  </details>
+  <footer class="wrap">© 2026 Hachile Vote</footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button id="dismiss" class="icon-btn" type="button" aria-label="Close"><i data-icon="X"></i></button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

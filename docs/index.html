@@ -7,22 +7,38 @@
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="用 Hachile Vote 发起匿名投票，设置单选或多选、截止时间和结果可见性，生成链接分享给社群。">
   <title>发起投票 | Hachile Vote</title>
-  <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
   <script>
     try { if (localStorage.getItem('vote:theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
   </script>
-  <script src="app.js" type="module"></script>
+  <script type="application/json" id="messages">{"language":"语言","meta":"用 Hachile Vote 发起匿名投票，设置单选或多选、截止时间和结果可见性，生成链接分享给社群。","nav":"主导航","start":"发起投票","mine":"我的投票","help":"使用帮助","dark":"切换到深色模式","light":"切换到浅色模式","create":"创建投票","templateBtn":"使用模板","title":"投票标题","addDesc":"添加描述","hideDesc":"收起描述","editDesc":"编辑描述","example":"例如：周末团建去哪里？","descHint":"补充投票背景或说明（选填）","desc":"投票描述","choices":"投票选项","mode":"选择方式","single":"单选","multi":"多选","addOption":"添加选项","bulk":"批量添加","max":"最多可选","deadline":"截止时间","unlimited":"不限制","hour":"1 小时后","day":"1 天后","threeDays":"3 天后","week":"7 天后","custom":"自定义时间","customLabel":"自定义截止时间（本地时间）","visibility":"结果可见性","live":"实时可见","after":"结束后可见","publish":"创建并分享","reset":"重置","preview":"实时预览","expand":"放大预览","previewNote":"预览中的投票不会计入结果","poll":"投票详情","noscript":"请启用 JavaScript 以创建和参与投票。","close":"关闭","cancel":"取消","multiLimit":"多选，最多 {n} 项","ends":"{time} 截止","noEnd":"不限时间","anonymous":"匿名投票","submit":"提交投票","maxError":"最多可选 {n} 项","option":"选项 {n}","reorder":"拖动或用方向键调整选项 {n}","remove":"删除选项 {n}","anyLimit":"不限项数","limitCount":"{n} 项","drag":"拖动排序，也可使用上下方向键","trialDone":"试投成功，未计入正式结果","trialAgain":"重新试投","hidden":"投票结束后公布结果","noTitle":"请输入投票标题。","duplicate":"选项不能重复，请修改相同的内容。","tooFew":"请填写至少两个不同的选项。","future":"请选择晚于当前时间的截止时间。","bulkHint":"每行一个选项，最多 20 项","bulkLabel":"批量选项","bulkInfo":"已有内容会保留，空行和重复项会自动跳过。","bulkEmpty":"请输入新选项。","tooMany":"合计最多可添加 20 项。","tooLong":"每个选项最多 100 个字符。","bulkTitle":"批量添加选项","useTemplate":"使用模板？","replaceDraft":"当前内容和设置将被模板替换。","chooseTemplate":"选择模板","resetPoll":"重置投票？","resetInfo":"将清空已填写的内容并恢复默认设置。","resetConfirm":"确认重置","pollPreview":"投票预览","trialInfo":"试投不会计入结果。","creating":"正在创建…","pollLink":"投票链接","copy":"复制链接","copied":"投票链接已复制","copyManual":"请手动复制上方链接","share":"分享","intro":"把链接发给朋友，收到链接的人都可以参与。","created":"投票已创建","sharePoll":"分享投票","myCreated":"我发起的","myVoted":"我参与的","historyHint":"仅显示此浏览器保存的记录。","emptyCreated":"还没有发起投票","emptyVoted":"还没有参与投票","pending":"待核实","closed":"已结束","open":"进行中","check":"打开以检查创建状态","createdAt":"创建于 {time}","final":"最终结果","results":"投票结果","participants":"{n} 人参与","participantsOne":"{n} 人参与","selected":"你的选择为“{choices}”","yourChoice":"你的选择","votes":"{n} 票 ({percent})","votesOne":"{n} 票 ({percent})","percentInfo":"比例按参与人数计算，多选时合计可能超过 100%。","deleted":"投票已删除","endPoll":"结束投票","endConfirm":"提前结束投票？","endInfo":"结束后将停止接收新选票，持有链接的人都可以查看最终结果。","deletePoll":"删除投票","deleteConfirm":"删除投票？","deleteInfo":"投票和全部选票将被永久删除，原有链接也会失效。","deleteForever":"永久删除","voted":"你已参与本次投票","back":"返回投票","success":"投票成功","waitResults":"{participants}，结束后公布结果","viewResults":"查看结果（{participants}）","retry":"重新加载","newPoll":"发起新投票","badLink":"投票链接无效","opening":"正在打开投票…","errors":{"invalid_title":"标题长度应为 1 至 100 个字符。","invalid_description":"描述最多 1000 个字符。","invalid_options":"请填写 2 至 20 个不同的选项，每项最多 100 个字符。","invalid_choices":"请选择有效的投票选项。","invalid_deadline":"截止时间已过，请重新设置。","already_voted":"此浏览器已经参与过本次投票。","poll_closed":"投票已结束。","forbidden":"管理凭据无效，请在创建投票的浏览器中操作。","not_found":"这场投票不存在或已被删除。","rate_limited":"操作过于频繁，请稍后再试。","storage":"请开启浏览器的网站存储权限，以保存投票凭据。","id_conflict":"创建信息有变化，请重新提交。","network":"暂时无法连接投票服务，请稍后重试。"},"faq":[["怎样发起投票？","填写标题和至少两个不同的选项，选择单选或多选。创建后，复制投票链接发给朋友。拿到链接的人都可以打开投票并转发。"],["投票需要登录吗？","无需登录或填写姓名。每个浏览器凭据在同一场投票中只能提交一次，提交后无法修改。换设备、使用隐私窗口或清除浏览器数据后，系统会视为新的参与者。"],["谁能看到结果？","实时可见时，持有链接的人都可查看汇总票数。选择结束后可见时，投票结束前所有人只能看到参与人数，包括发起人。多选题按参与人数计算各项比例。"],["如何找回或管理投票？","在创建时使用的浏览器中打开“我的投票”，可以复制链接、提前结束或永久删除投票。管理凭据仅保存在该浏览器中，清除网站数据后会失去管理权限。"],["截止时间怎么计算？","自定义时间按你的设备时区设置，每位参与者看到的是自己的本地时间。不设截止时间时，发起人可以手动结束。"]],"templates":[{"name":"团建去向","title":"周末团建去哪里？","options":["户外露营","桌游派对","密室逃脱"]},{"name":"时间征集","title":"哪几个时段方便开会？","options":["周五晚上","周六上午","周六下午","周日晚上"]},{"name":"聚餐选择","title":"今天聚餐吃什么？","options":["火锅","烧烤","家常菜"]},{"name":"提案表决","title":"是否通过本次社群提案？","options":["赞成","反对","弃权"]}],"warning":"拿到链接的人都能查看并转发投票。请勿填写敏感信息。","terms":"使用条款与隐私说明","privacyTitle":"投票使用条款与隐私说明","policyContent":"本工具用于日常意见征集。请只发布有权分享的内容，不要在问题、选项或描述中收集个人隐私。投票链接可以转发，请按公开信息处理。","policyStorage":"无需填写姓名。服务端按投票保存选票和凭据哈希。访客凭据和历史记录保存在浏览器中，换设备或清除站点数据可能导致重复投票。结果不适用于需要实名核验的正式表决。","policyControl":"投票提交后无法改票。持有链接的人可以按发起人设定的时间查看汇总结果。发起人可在“我的投票”中提前结束或删除投票。清除浏览器数据不会自动删除服务器记录，还会使管理凭据丢失。","report":"如需举报或申请删除，请将投票链接和原因发给{contact}。请勿发送浏览器凭据。","contact":"维护者"}</script>
+  <script src="/app.js" type="module"></script>
 </head>
 <body>
   <header class="masthead">
     <div class="wrap head">
-      <a class="brand" href="#create"><img src="mark.svg" width="42" height="42" alt=""><span>Hachile <b>Vote</b></span></a>
+      <a class="brand" href="#create"><img src="/mark.svg" width="42" height="42" alt=""><span>Hachile <b>Vote</b></span></a>
       <nav aria-label="主导航">
         <a href="#create" id="nav-create" aria-current="page"><i data-icon="SquarePen"></i>发起投票</a>
         <a href="#mine" id="nav-mine"><i data-icon="History"></i>我的投票</a>
       </nav>
       <div class="toolbar">
+        <label class="language" title="语言">
+          <i data-icon="Globe"></i>
+          <span aria-hidden="true">简体中文</span>
+          <i data-icon="ChevronDown"></i>
+          <select id="language" aria-label="语言" autocomplete="off">
+            <option lang="zh-CN" value="/" selected>简体中文</option>
+            <option lang="zh-TW" value="/fz/">繁體中文</option>
+            <option lang="en" value="/en/">English</option>
+            <option lang="ja" value="/ja/">日本語</option>
+            <option lang="ko" value="/ko/">한국어</option>
+            <option lang="de" value="/de/">Deutsch</option>
+            <option lang="fr" value="/fr/">Français</option>
+            <option lang="it" value="/it/">Italiano</option>
+          </select>
+        </label>
         <button class="plain" id="help" aria-label="使用帮助"><i data-icon="CircleHelp"></i><span>使用帮助</span></button>
         <span class="rule"></span>
         <button class="plain icon-btn" id="theme" aria-label="切换到深色模式"><i data-icon="Moon"></i></button>
@@ -86,7 +102,7 @@
             </select><i data-icon="ChevronDown"></i></div>
           </div>
         </div>
-        <p style="font-size:.9rem;line-height:1.6">拿到链接的人都能查看并转发投票。请勿填写敏感信息。<button type="button" class="plain" id="vote-notice" aria-controls="vote-terms" style="font:inherit;text-decoration:underline">使用条款与隐私说明</button></p>
+        <p class="small warning">拿到链接的人都能查看并转发投票。请勿填写敏感信息。 <button type="button" id="vote-notice" aria-controls="vote-terms">使用条款与隐私说明</button></p>
         <p class="error" id="form-error" role="alert" hidden></p>
         <div class="form-actions">
           <button type="submit" class="primary" id="publish"><i data-icon="Send"></i>创建并分享</button>
@@ -98,7 +114,7 @@
           <h2><i data-icon="Eye"></i>实时预览</h2>
           <button type="button" class="icon-btn" id="expand" aria-label="放大预览" title="放大预览"><i data-icon="Maximize2"></i></button>
         </div>
-        <div class="preview-art"><img src="ballot.webp" width="780" height="520" fetchpriority="high" alt=""></div>
+        <div class="preview-art"><img src="/ballot.webp" width="780" height="520" fetchpriority="high" alt=""></div>
         <div class="ballot" id="sample"></div>
         <p class="preview-note"><i data-icon="ShieldCheck"></i>预览中的投票不会计入结果</p>
       </aside>
@@ -107,19 +123,18 @@
     <section id="poll" class="narrow" aria-label="投票详情" hidden></section>
     <noscript>请启用 JavaScript 以创建和参与投票。</noscript>
   </main>
-  <details class="wrap" id="vote-terms" style="padding:1rem 0;line-height:1.7;font-size:.92rem">
-    <summary style="cursor:pointer">投票使用条款与隐私说明</summary>
+  <details class="wrap" id="vote-terms">
+    <summary>投票使用条款与隐私说明</summary>
     <p>本工具用于日常意见征集。请只发布有权分享的内容，不要在问题、选项或描述中收集个人隐私。投票链接可以转发，请按公开信息处理。</p>
     <p>无需填写姓名。服务端按投票保存选票和凭据哈希。访客凭据和历史记录保存在浏览器中，换设备或清除站点数据可能导致重复投票。结果不适用于需要实名核验的正式表决。</p>
     <p>投票提交后无法改票。持有链接的人可以按发起人设定的时间查看汇总结果。发起人可在“我的投票”中提前结束或删除投票。清除浏览器数据不会自动删除服务器记录，还会使管理凭据丢失。</p>
-    <p>如需举报或申请删除，请将投票链接和原因发给 <a style="color:inherit;text-decoration:underline" href="mailto:hejiale.ai@outlook.com">维护者</a>。请勿发送浏览器凭据。另见<a href="https://site.hachile.org/terms/" style="color:inherit;text-decoration:underline">站点通用条款</a>。</p>
+    <p>如需举报或申请删除，请将投票链接和原因发给<a href="mailto:hejiale.ai@outlook.com">维护者</a>。请勿发送浏览器凭据。</p>
   </details>
-  <footer class="wrap"><span>© 2026 <a href="https://hachile.org/">Hachile</a></span><a href="https://github.com/GPDdev/vote.hachile.org">GitHub</a></footer>
+  <footer class="wrap">© 2026 Hachile Vote</footer>
   <dialog id="dialog" aria-labelledby="dialog-title">
     <div class="dialog-head"><h2 id="dialog-title"></h2><button id="dismiss" class="icon-btn" type="button" aria-label="关闭"><i data-icon="X"></i></button></div>
     <div id="dialog-body"></div>
   </dialog>
   <div id="notice" role="status" aria-live="polite"></div>
-  <script defer src="https://site.hachile.org/guide/embed-v1.js" integrity="sha384-Jwi9i9OC1APZ2h+zSwaFtfD6y4o9ZO8B/gTj1KJpLCWQmmEM4Kt9HVjHb44LIB/c" crossorigin="anonymous" referrerpolicy="origin"></script>
 </body>
 </html>

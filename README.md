@@ -2,22 +2,28 @@
 
 <div align="center">
   <img alt="JavaScript" src="https://img.shields.io/badge/language-JavaScript-f7df1e">
-  <img alt="版本 1.0.0" src="https://img.shields.io/badge/version-1.0.0-7554ef">
+  <img alt="8 种界面语言" src="https://img.shields.io/badge/languages-8-7554ef">
   <img alt="6 个 API 测试" src="https://img.shields.io/badge/API_tests-6-15966d">
   <img alt="MIT" src="https://img.shields.io/badge/license-MIT-blue">
 </div>
 
-[发起投票](https://vote.hachile.org/) | [我的投票](https://vote.hachile.org/#mine) | [Hachile 站点目录](https://site.hachile.org/)
+[发起投票](https://vote.hachile.org/) | [我的投票](https://vote.hachile.org/#mine)
 
 ## 目录
 
-[介绍](#介绍) / [使用方法](#使用方法) / [本地运行](#本地运行) / [接口](#接口) / [部署](#部署) / [参与贡献](#参与贡献) / [许可证](#许可证)
+[介绍](#介绍) / [界面语言](#界面语言) / [使用方法](#使用方法) / [本地运行](#本地运行) / [接口](#接口) / [部署](#部署) / [参与贡献](#参与贡献) / [许可证](#许可证)
 
 ## 介绍
 
 Hachile Vote 用于社群表决、活动选址和会议排期。发起人设置选项和截止时间，把链接发到群里，参与者打开链接即可投票。网站不提供公开投票列表，拿到链接的人均可访问对应投票。
 
 前端是 GitHub Pages 上的静态页面，源码位于 [docs](docs/)。[Cloudflare Worker](worker/index.js) 负责校验、计票和管理权限，投票与选票保存在 [D1 数据库](worker/migrations/0001_polls.sql)。
+
+## 界面语言
+
+[简体中文](https://vote.hachile.org/) / [繁體中文](https://vote.hachile.org/fz/) / [English](https://vote.hachile.org/en/) / [日本語](https://vote.hachile.org/ja/) / [한국어](https://vote.hachile.org/ko/) / [Deutsch](https://vote.hachile.org/de/) / [Français](https://vote.hachile.org/fr/) / [Italiano](https://vote.hachile.org/it/)
+
+从右上角的地球图标切换界面语言。分享链接保留当前语言和投票编号。不同语言共用同一份投票，标题、说明和选项保留发起人填写的原文。同一标签页内切换语言会保留创建草稿。
 
 ## 使用方法
 
@@ -83,6 +89,13 @@ python -m http.server 18800 --bind 127.0.0.1 --directory docs
 - 独立部署副本时，请先创建自己的 D1 数据库，替换数据库标识、Worker 路由、[网页来源限制](worker/index.js)、[API 地址](docs/api.js) 和 Pages 域名。
 
 ## 参与贡献
+
+页面模板位于 [src/index.html](src/index.html)，翻译位于 [src/locales](src/locales/)。修改模板或文案后，在仓库根目录运行以下命令，连同生成的八份 HTML 一起提交。检查会核对翻译键、占位符和发布文件。
+
+```sh
+node tools/build.mjs
+node tools/build.mjs --check
+```
 
 提交变更前请在 `worker` 中执行 `npm test`。测试使用 Node.js 内置 SQLite，覆盖凭据、重复投票、结果可见性、截止时间、输入校验与跨域限制。涉及页面的修改请同时检查桌面和手机布局。
 

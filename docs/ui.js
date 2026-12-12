@@ -1,3 +1,4 @@
+import { m, fmt, locale } from './i18n.js';
 export const byId = id => document.getElementById(id);
 
 export function element(tag, className, text) {
@@ -13,7 +14,7 @@ export function icon(name) {
   svg.setAttribute('class', 'icon');
   svg.setAttribute('aria-hidden', 'true');
   const use = document.createElementNS(ns, 'use');
-  use.setAttribute('href', 'icons.svg#' + name);
+  use.setAttribute('href', '/icons.svg#' + name);
   svg.append(use);
   return svg;
 }
@@ -46,7 +47,7 @@ modal.addEventListener('click', event => {
 
 export function confirmAction(title, text, label, action) {
   const buttons = element('div', 'actions');
-  const cancel = button('取消', 'secondary', () => modal.close());
+  const cancel = button(m.cancel, 'secondary', () => modal.close());
   buttons.append(cancel, button(label, 'primary', () => {
     modal.close();
     action();
@@ -63,7 +64,7 @@ export function notify(text) {
 }
 
 export function formatTime(iso) {
-  return new Date(iso).toLocaleString('zh-CN', {
+  return new Date(iso).toLocaleString(locale, {
     year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false
   });
 }
@@ -73,11 +74,11 @@ export function ballotHeader(poll) {
   part.append(element('h2', '', poll.title));
   if (poll.description) part.append(element('p', 'description', poll.description));
   const meta = element('div', 'meta');
-  const type = poll.multiple ? '多选，最多 ' + poll.maxChoices + ' 项' : '单选';
+  const type = poll.multiple ? fmt('multiLimit', { n: poll.maxChoices }) : m.single;
   const time = element('span');
-  time.append(icon('Clock3'), poll.endsAt ? formatTime(poll.endsAt) + ' 截止' : '不限时间');
+  time.append(icon('Clock3'), poll.endsAt ? fmt('ends', { time: formatTime(poll.endsAt) }) : m.noEnd);
   const privacy = element('span');
-  privacy.append(icon('ShieldCheck'), '匿名投票');
+  privacy.append(icon('ShieldCheck'), m.anonymous);
   meta.append(element('span', 'tag', type), privacy, time);
   part.append(meta);
   return part;
@@ -87,7 +88,7 @@ export function ballotHeader(poll) {
 export function choicesForm(poll, onSubmit, initial = []) {
   const form = element('form');
   const answers = element('div', 'answers');
-  const submit = element('button', 'primary', '提交投票');
+  const submit = element('button', 'primary', m.submit);
   const error = element('p', 'error');
   error.hidden = true;
   error.setAttribute('role', 'alert');
@@ -103,7 +104,7 @@ export function choicesForm(poll, onSubmit, initial = []) {
       const tooMany = selected().length > poll.maxChoices;
       if (tooMany) input.checked = false;
       error.hidden = !tooMany;
-      if (tooMany) error.textContent = '最多可选 ' + poll.maxChoices + ' 项';
+      if (tooMany) error.textContent = fmt('maxError', { n: poll.maxChoices });
       submit.disabled = !selected().length;
     };
     answer.append(input, element('span', '', option));
@@ -132,11 +133,25 @@ export function choicesForm(poll, onSubmit, initial = []) {
 
 export function initHeader() {
   document.querySelectorAll('[data-icon]').forEach(node => node.replaceWith(icon(node.dataset.icon)));
+  byId('vote-notice').onclick = () => {
+    const terms = byId('vote-terms');
+    terms.open = true;
+    terms.querySelector('summary').focus();
+    terms.scrollIntoView({ block: 'start' });
+  };
+  const language = byId('language');
+  // The URL, including the current ballot or history fragment, is the language preference.
+  language.onchange = () => {
+    const target = new URL(location.href);
+    target.pathname = language.value;
+    language.value = location.pathname;
+    location.assign(target);
+  };
   const toggle = byId('theme');
   function update() {
     const dark = document.documentElement.dataset.theme === 'dark';
     toggle.replaceChildren(icon(dark ? 'Sun' : 'Moon'));
-    toggle.title = dark ? '切换到浅色模式' : '切换到深色模式';
+    toggle.title = dark ? m.light : m.dark;
     toggle.setAttribute('aria-label', toggle.title);
   }
   update();
@@ -146,15 +161,8 @@ export function initHeader() {
     update();
     try { localStorage.setItem('vote:theme', html.dataset.theme); } catch {}
   };
-  const help = [
-    ['怎样发起投票？', '填写标题和至少两个不同的选项，选择单选或多选。创建后，复制投票链接发给朋友。拿到链接的人都可以打开投票并转发。'],
-    ['投票需要登录吗？', '无需登录或填写姓名。每个浏览器凭据在同一场投票中只能提交一次，提交后无法修改。换设备、使用隐私窗口或清除浏览器数据后，系统会视为新的参与者。'],
-    ['谁能看到结果？', '实时可见时，持有链接的人都可查看汇总票数。选择结束后可见时，投票结束前所有人只能看到参与人数，包括发起人。多选题按参与人数计算各项比例。'],
-    ['如何找回或管理投票？', '在创建时使用的浏览器中打开“我的投票”，可以复制链接、提前结束或永久删除投票。管理凭据仅保存在该浏览器中，清除网站数据后会失去管理权限。'],
-    ['截止时间怎么计算？', '自定义时间按你的设备时区设置，每位参与者看到的是自己的本地时间。不设截止时间时，发起人可以手动结束。']
-  ];
   byId('help').onclick = () => {
-    dialog('使用帮助', ...help.map(([question, answer], index) => {
+    dialog(m.help, ...m.faq.map(([question, answer], index) => {
       const item = element('details');
       item.open = index === 0;
       item.append(element('summary', '', question), element('p', '', answer));

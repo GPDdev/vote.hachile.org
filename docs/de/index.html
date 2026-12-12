@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6950ee">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Erstelle mit Hachile Vote eine anonyme Umfrage mit einer oder mehreren Antwortmöglichkeiten. Lege Frist und Ergebnisanzeige fest und teile den Link mit deiner Gruppe.">
+  <title>Neue Umfrage | Hachile Vote</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try { if (localStorage.getItem('vote:theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+  </script>
+  <script type="application/json" id="messages">{"language":"Sprache","meta":"Erstelle mit Hachile Vote eine anonyme Umfrage mit einer oder mehreren Antwortmöglichkeiten. Lege Frist und Ergebnisanzeige fest und teile den Link mit deiner Gruppe.","nav":"Hauptnavigation","start":"Neue Umfrage","mine":"Meine Umfragen","help":"Hilfe","dark":"Zum dunklen Modus wechseln","light":"Zum hellen Modus wechseln","create":"Neue Umfrage","templateBtn":"Vorlage nutzen","title":"Titel","addDesc":"Beschreibung ergänzen","hideDesc":"Beschreibung ausblenden","editDesc":"Beschreibung ändern","example":"Wohin am Wochenende?","descHint":"Hintergrund oder Hinweise zur Umfrage (optional)","desc":"Beschreibung der Umfrage","choices":"Optionen","mode":"Art der Auswahl","single":"Einfach","multi":"Mehrfach","addOption":"Option hinzufügen","bulk":"Als Liste","max":"Max. Auswahl","deadline":"Frist","unlimited":"Keine Frist","hour":"In 1 Stunde","day":"In 1 Tag","threeDays":"In 3 Tagen","week":"In 7 Tagen","custom":"Datum wählen","customLabel":"Frist festlegen (Ortszeit)","visibility":"Ergebnisse","live":"Live","after":"Nach Ende","publish":"Erstellen und teilen","reset":"Zurücksetzen","preview":"Live-Vorschau","expand":"Vorschau vergrößern","previewNote":"Stimmen in der Vorschau zählen nicht","poll":"Umfragedetails","noscript":"Aktiviere JavaScript, um Umfragen zu erstellen und abzustimmen.","close":"Schließen","cancel":"Abbrechen","multiLimit":"Bis zu {n} Optionen","ends":"Bis {time} Uhr","noEnd":"Keine Frist","anonymous":"Anonym","submit":"Abstimmen","maxError":"Wähle höchstens {n} Optionen aus.","option":"Option {n}","reorder":"Option {n} durch Ziehen oder mit den Pfeiltasten verschieben","remove":"Option {n} entfernen","anyLimit":"Unbegrenzt","limitCount":"{n} Optionen","drag":"Zum Sortieren ziehen oder die Pfeiltasten nach oben und unten verwenden","trialDone":"Teststimme abgegeben. Sie zählt nicht für das Ergebnis.","trialAgain":"Erneut testen","hidden":"Die Ergebnisse erscheinen nach Ende der Umfrage.","noTitle":"Gib einen Titel für die Umfrage ein.","duplicate":"Zwei Optionen sind gleich. Ändere oder entferne eine davon.","tooFew":"Gib mindestens zwei verschiedene Optionen ein.","future":"Wähle eine Frist in der Zukunft.","bulkHint":"Eine Option pro Zeile, höchstens 20","bulkLabel":"Liste der Optionen","bulkInfo":"Vorhandene Optionen bleiben erhalten. Leere Zeilen und doppelte Einträge werden übersprungen.","bulkEmpty":"Gib mindestens eine neue Option ein.","tooMany":"Insgesamt sind höchstens 20 Optionen möglich.","tooLong":"Jede Option darf höchstens 100 Zeichen lang sein.","bulkTitle":"Mehrere Optionen hinzufügen","useTemplate":"Vorlage nutzen?","replaceDraft":"Die Vorlage ersetzt deinen Entwurf und seine Einstellungen.","chooseTemplate":"Vorlage wählen","resetPoll":"Umfrage zurücksetzen?","resetInfo":"Deine Eingaben werden gelöscht und die Standardeinstellungen wiederhergestellt.","resetConfirm":"Zurücksetzen","pollPreview":"Umfragevorschau","trialInfo":"Teststimmen zählen nicht für das Ergebnis.","creating":"Wird erstellt…","pollLink":"Umfragelink","copy":"Link kopieren","copied":"Umfragelink kopiert","copyManual":"Kopiere den Link oben von Hand","share":"Teilen","intro":"Schick den Link an deine Gruppe. Wer den Link hat, kann abstimmen.","created":"Umfrage erstellt","sharePoll":"Umfrage teilen","myCreated":"Erstellt","myVoted":"Teilgenommen","historyHint":"Hier siehst du nur Umfragen, die in diesem Browser gespeichert sind.","emptyCreated":"Du hast noch keine Umfrage erstellt","emptyVoted":"Du hast noch an keiner Umfrage teilgenommen","pending":"Unbestätigt","closed":"Beendet","open":"Offen","check":"Öffnen, um zu prüfen, ob die Umfrage erstellt wurde","createdAt":"Erstellt am {time} Uhr","final":"Endergebnis","results":"Ergebnisse","participants":"{n} Teilnehmende","participantsOne":"{n} Person","selected":"Du hast „{choices}“ gewählt","yourChoice":"Deine Auswahl","votes":"{n} Stimmen ({percent})","votesOne":"{n} Stimme ({percent})","percentInfo":"Die Prozentwerte beziehen sich auf alle Teilnehmenden. Bei Mehrfachauswahl kann die Summe über 100 % liegen.","deleted":"Umfrage gelöscht","endPoll":"Umfrage beenden","endConfirm":"Umfrage vorzeitig beenden?","endInfo":"Danach kann niemand mehr abstimmen. Wer den Link hat, sieht das Endergebnis.","deletePoll":"Umfrage löschen","deleteConfirm":"Umfrage löschen?","deleteInfo":"Die Umfrage und alle Stimmen werden unwiderruflich gelöscht. Der Link verliert seine Gültigkeit.","deleteForever":"Endgültig löschen","voted":"Du hast schon abgestimmt","back":"Zurück zur Abstimmung","success":"Stimme abgegeben","waitResults":"{participants}. Ergebnisse nach Ende der Umfrage.","viewResults":"Ergebnisse anzeigen ({participants})","retry":"Neu laden","newPoll":"Neue Umfrage erstellen","badLink":"Ungültiger Umfragelink","opening":"Umfrage wird geöffnet…","errors":{"invalid_title":"Der Titel muss 1 bis 100 Zeichen lang sein.","invalid_description":"Die Beschreibung darf höchstens 1.000 Zeichen lang sein.","invalid_options":"Gib 2 bis 20 verschiedene Optionen mit jeweils höchstens 100 Zeichen ein.","invalid_choices":"Wähle gültige Optionen aus.","invalid_deadline":"Die Frist ist abgelaufen. Lege eine neue Frist fest.","already_voted":"In diesem Browser wurde bereits abgestimmt.","poll_closed":"Diese Umfrage ist beendet.","forbidden":"Dir fehlen die Zugriffsrechte. Nutze den Browser, in dem du die Umfrage erstellt hast.","not_found":"Diese Umfrage existiert nicht oder wurde gelöscht.","rate_limited":"Zu viele Anfragen. Versuche es später erneut.","storage":"Erlaube dieser Website, Daten in deinem Browser zu speichern, damit dein Abstimmungsschlüssel erhalten bleibt.","id_conflict":"Die Umfragedaten haben sich geändert. Sende sie erneut.","network":"Der Umfragedienst ist gerade nicht erreichbar. Versuche es später erneut."},"faq":[["Wie starte ich eine Umfrage?","Gib einen Titel und mindestens zwei verschiedene Optionen ein. Lege fest, ob die Teilnehmenden eine oder mehrere Optionen wählen dürfen. Erstelle die Umfrage, kopiere den Link und schicke ihn an deine Gruppe. Wer den Link hat, kann die Umfrage öffnen und den Link weitergeben."],["Muss ich mich zum Abstimmen anmelden?","Du musst dich weder anmelden noch deinen Namen angeben. Dein Browser speichert einen Schlüssel, mit dem du pro Umfrage einmal abstimmen kannst. Nachträgliche Änderungen sind ausgeschlossen. Mit einem anderen Gerät, in einem privaten Fenster oder nach dem Löschen der Browserdaten zählst du als neue Person."],["Wer sieht die Ergebnisse?","Bei Live-Ergebnissen sieht jeder mit dem Link die Stimmenzahl pro Option. Wenn die Ergebnisse erst nach Ende der Umfrage erscheinen, sehen bis dahin alle nur die Zahl der Teilnehmenden. Das gilt auch für die Person, die die Umfrage erstellt hat. Bei Mehrfachauswahl beziehen sich die Prozentwerte auf alle Teilnehmenden."],["Wie finde und verwalte ich meine Umfragen?","Öffne „Meine Umfragen“ in dem Browser, in dem du die Umfrage erstellt hast. Dort kannst du den Link kopieren, die Umfrage vorzeitig beenden oder endgültig löschen. Nur dieser Browser speichert deinen Verwaltungsschlüssel. Wenn du die Websitedaten löschst, verlierst du den Zugriff auf diese Funktionen."],["Welche Zeitzone gilt für die Frist?","Für eine selbst gewählte Frist gilt die Zeitzone deines Geräts. Die Teilnehmenden sehen den Zeitpunkt jeweils in ihrer Ortszeit. Ohne Frist kannst du die Umfrage von Hand beenden."]],"templates":[{"name":"Teamausflug","title":"Was machen wir am Wochenende?","options":["Zelten","Brettspielabend","Escape-Room"]},{"name":"Terminfindung","title":"Wann habt ihr Zeit für ein Treffen?","options":["Freitagabend","Samstagvormittag","Samstagnachmittag","Sonntagabend"]},{"name":"Gemeinsames Essen","title":"Was essen wir heute Abend?","options":["Hotpot","Gegrilltes","Hausmannskost"]},{"name":"Abstimmung über einen Vorschlag","title":"Soll unsere Gruppe den Vorschlag annehmen?","options":["Dafür","Dagegen","Enthaltung"]}],"warning":"Wer den Link hat, kann die Umfrage ansehen und weiterleiten. Gib keine sensiblen Daten ein.","terms":"Nutzungsbedingungen und Datenschutz","privacyTitle":"Nutzungsbedingungen und Datenschutzhinweise für Umfragen","policyContent":"Dieses Werkzeug dient dazu, im Alltag Meinungen einzuholen. Veröffentliche nur Inhalte, die du teilen darfst. Erhebe in Fragen, Optionen oder Beschreibungen keine privaten Angaben zu Personen. Da sich der Umfragelink weiterleiten lässt, behandle die Umfrage wie eine öffentliche Mitteilung.","policyStorage":"Du musst keinen Namen angeben. Der Server speichert für jede Umfrage die abgegebenen Stimmen und die Hashwerte der Zugangsschlüssel. Gastschlüssel und Verlauf bleiben im Browser. Ein Gerätewechsel oder das Löschen der Websitedaten kann dazu führen, dass jemand mehrfach abstimmt. Die Ergebnisse eignen sich nicht für formelle Abstimmungen, bei denen die Identität der Abstimmenden überprüft werden muss.","policyControl":"Nach der Abgabe kannst du deine Stimme nicht mehr ändern. Wer eine Umfrage erstellt, legt fest, ab wann alle mit dem Link die Gesamtergebnisse sehen können. Eigene Umfragen kannst du unter „Meine Umfragen“ vorzeitig beenden oder löschen. Wenn du die Browserdaten löschst, verlierst du deinen Verwaltungsschlüssel. Die Einträge auf dem Server werden dadurch nicht automatisch gelöscht.","report":"Um eine Umfrage zu melden oder ihre Löschung zu beantragen, sende den Umfragelink und deine Begründung an den {contact}. Sende keine im Browser gespeicherten Zugangsschlüssel mit.","contact":"Websitebetreuer"}</script>
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap head">
+      <a class="brand" href="#create"><img src="/mark.svg" width="42" height="42" alt=""><span>Hachile <b>Vote</b></span></a>
+      <nav aria-label="Hauptnavigation">
+        <a href="#create" id="nav-create" aria-current="page"><i data-icon="SquarePen"></i>Neue Umfrage</a>
+        <a href="#mine" id="nav-mine"><i data-icon="History"></i>Meine Umfragen</a>
+      </nav>
+      <div class="toolbar">
+        <label class="language" title="Sprache">
+          <i data-icon="Globe"></i>
+          <span aria-hidden="true">Deutsch</span>
+          <i data-icon="ChevronDown"></i>
+          <select id="language" aria-label="Sprache" autocomplete="off">
+            <option lang="zh-CN" value="/">简体中文</option>
+            <option lang="zh-TW" value="/fz/">繁體中文</option>
+            <option lang="en" value="/en/">English</option>
+            <option lang="ja" value="/ja/">日本語</option>
+            <option lang="ko" value="/ko/">한국어</option>
+            <option lang="de" value="/de/" selected>Deutsch</option>
+            <option lang="fr" value="/fr/">Français</option>
+            <option lang="it" value="/it/">Italiano</option>
+          </select>
+        </label>
+        <button class="plain" id="help" aria-label="Hilfe"><i data-icon="CircleHelp"></i><span>Hilfe</span></button>
+        <span class="rule"></span>
+        <button class="plain icon-btn" id="theme" aria-label="Zum dunklen Modus wechseln"><i data-icon="Moon"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="create" class="workspace">
+      <form id="composer" class="panel" novalidate>
+        <div class="form-head">
+          <h1>Neue Umfrage<span class="rays" aria-hidden="true"></span></h1>
+          <button type="button" class="template-btn" id="templates"><i data-icon="LayoutTemplate"></i>Vorlage nutzen<i data-icon="ChevronDown"></i></button>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <label for="title">Titel <span class="required">*</span></label>
+            <button type="button" class="text-action" id="add-description" aria-expanded="false" aria-controls="description"><i data-icon="Plus"></i>Beschreibung ergänzen</button>
+          </div>
+          <div class="input-row">
+            <input id="title" name="title" required maxlength="100" placeholder="Wohin am Wochenende?" autocomplete="off">
+            <span class="counter" id="title-length">0 / 100</span>
+          </div>
+          <textarea id="description" rows="3" maxlength="1000" placeholder="Hintergrund oder Hinweise zur Umfrage (optional)" aria-label="Beschreibung der Umfrage" hidden></textarea>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <span id="choices-label" class="label">Optionen <span class="required">*</span></span>
+            <div class="segment" role="group" aria-label="Art der Auswahl">
+              <button type="button" aria-pressed="true" id="single"><i data-icon="CircleCheckBig"></i>Einfach</button>
+              <button type="button" aria-pressed="false" id="multiple"><i data-icon="SquareCheckBig"></i>Mehrfach</button>
+            </div>
+          </div>
+          <div id="options" role="group" aria-labelledby="choices-label"></div>
+          <div class="option-actions">
+            <button type="button" id="add-option"><i data-icon="Plus"></i>Option hinzufügen</button>
+            <button type="button" id="bulk"><i data-icon="ListPlus"></i>Als Liste</button>
+          </div>
+          <div id="limit-row" class="setting" hidden>
+            <label for="limit"><i data-icon="ListChecks"></i>Max. Auswahl</label>
+            <div class="select"><select id="limit" aria-label="Max. Auswahl"></select><i data-icon="ChevronDown"></i></div>
+          </div>
+        </div>
+        <div class="settings">
+          <div class="setting">
+            <label for="deadline"><i data-icon="Clock3"></i>Frist</label>
+            <div class="select"><select id="deadline">
+              <option value="0">Keine Frist</option>
+              <option value="1">In 1 Stunde</option>
+              <option value="24">In 1 Tag</option>
+              <option value="72">In 3 Tagen</option>
+              <option value="168">In 7 Tagen</option>
+              <option value="custom">Datum wählen</option>
+            </select><i data-icon="ChevronDown"></i></div>
+          </div>
+          <input type="datetime-local" id="custom-time" aria-label="Frist festlegen (Ortszeit)" hidden>
+          <div class="setting">
+            <label for="visibility"><i data-icon="ChartNoAxesColumn"></i>Ergebnisse</label>
+            <div class="select"><select id="visibility">
+              <option value="live">Live</option>
+              <option value="end">Nach Ende</option>
+            </select><i data-icon="ChevronDown"></i></div>
+          </div>
+        </div>
+        <p class="small warning">Wer den Link hat, kann die Umfrage ansehen und weiterleiten. Gib keine sensiblen Daten ein. <button type="button" id="vote-notice" aria-controls="vote-terms">Nutzungsbedingungen und Datenschutz</button></p>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="primary" id="publish"><i data-icon="Send"></i>Erstellen und teilen</button>
+          <button type="button" id="reset" class="secondary"><i data-icon="RotateCcw"></i>Zurücksetzen</button>
+        </div>
+      </form>
+      <aside class="preview" id="preview" aria-label="Live-Vorschau">
+        <div class="preview-heading">
+          <h2><i data-icon="Eye"></i>Live-Vorschau</h2>
+          <button type="button" class="icon-btn" id="expand" aria-label="Vorschau vergrößern" title="Vorschau vergrößern"><i data-icon="Maximize2"></i></button>
+        </div>
+        <div class="preview-art"><img src="/ballot.webp" width="780" height="520" fetchpriority="high" alt=""></div>
+        <div class="ballot" id="sample"></div>
+        <p class="preview-note"><i data-icon="ShieldCheck"></i>Stimmen in der Vorschau zählen nicht</p>
+      </aside>
+    </div>
+    <section id="mine" class="panel narrow" aria-label="Meine Umfragen" hidden></section>
+    <section id="poll" class="narrow" aria-label="Umfragedetails" hidden></section>
+    <noscript>Aktiviere JavaScript, um Umfragen zu erstellen und abzustimmen.</noscript>
+  </main>
+  <details class="wrap" id="vote-terms">
+    <summary>Nutzungsbedingungen und Datenschutzhinweise für Umfragen</summary>
+    <p>Dieses Werkzeug dient dazu, im Alltag Meinungen einzuholen. Veröffentliche nur Inhalte, die du teilen darfst. Erhebe in Fragen, Optionen oder Beschreibungen keine privaten Angaben zu Personen. Da sich der Umfragelink weiterleiten lässt, behandle die Umfrage wie eine öffentliche Mitteilung.</p>
+    <p>Du musst keinen Namen angeben. Der Server speichert für jede Umfrage die abgegebenen Stimmen und die Hashwerte der Zugangsschlüssel. Gastschlüssel und Verlauf bleiben im Browser. Ein Gerätewechsel oder das Löschen der Websitedaten kann dazu führen, dass jemand mehrfach abstimmt. Die Ergebnisse eignen sich nicht für formelle Abstimmungen, bei denen die Identität der Abstimmenden überprüft werden muss.</p>
+    <p>Nach der Abgabe kannst du deine Stimme nicht mehr ändern. Wer eine Umfrage erstellt, legt fest, ab wann alle mit dem Link die Gesamtergebnisse sehen können. Eigene Umfragen kannst du unter „Meine Umfragen“ vorzeitig beenden oder löschen. Wenn du die Browserdaten löschst, verlierst du deinen Verwaltungsschlüssel. Die Einträge auf dem Server werden dadurch nicht automatisch gelöscht.</p>
+    <p>Um eine Umfrage zu melden oder ihre Löschung zu beantragen, sende den Umfragelink und deine Begründung an den <a href="mailto:hejiale.ai@outlook.com">Websitebetreuer</a>. Sende keine im Browser gespeicherten Zugangsschlüssel mit.</p>
+  </details>
+  <footer class="wrap">© 2026 Hachile Vote</footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button id="dismiss" class="icon-btn" type="button" aria-label="Schließen"><i data-icon="X"></i></button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

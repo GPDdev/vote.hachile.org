@@ -1,3 +1,4 @@
+import { m, fmt, locale, participants, voteCount } from './i18n.js';
 import {
   byId, element, icon, button, initHeader, dialog, modal, confirmAction,
   notify, formatTime, ballotHeader, choicesForm
@@ -29,50 +30,50 @@ function share(poll, first = false) {
   const field = element('input', 'link-input');
   field.value = url;
   field.readOnly = true;
-  field.setAttribute('aria-label', '投票链接');
+  field.setAttribute('aria-label', m.pollLink);
   field.onclick = () => field.select();
   const actions = element('div', 'actions');
-  const copy = button('复制链接', 'primary', async () => {
+  const copy = button(m.copy, 'primary', async () => {
     try {
       await navigator.clipboard.writeText(url);
       modal.close();
-      notify('投票链接已复制');
+      notify(m.copied);
     } catch {
       field.select();
-      copy.textContent = '请手动复制上方链接';
+      copy.textContent = m.copyManual;
     }
   }, 'Copy');
   if (navigator.share) {
-    actions.append(button('分享', 'secondary', async () => {
+    actions.append(button(m.share, 'secondary', async () => {
       try { await navigator.share({ title: poll.title, text: poll.title, url }); }
       catch (err) { if (err.name !== 'AbortError') field.select(); }
     }, 'Share2'));
   }
   actions.append(copy);
-  const intro = element('p', '', '把链接发给朋友，收到链接的人都可以参与。');
-  dialog(first ? '投票已创建' : '分享投票', intro, field, actions);
+  const intro = element('p', '', m.intro);
+  dialog(first ? m.created : m.sharePoll, intro, field, actions);
   copy.focus();
 }
 
 function showHistory() {
   const head = element('div', 'form-head');
   const tabs = element('div', 'segment');
-  for (const [key, label] of [['created', '我发起的'], ['voted', '我参与的']]) {
+  for (const [key, label] of [['created', m.myCreated], ['voted', m.myVoted]]) {
     const tab = button(label, '', () => { filter = key; showHistory(); });
     tab.setAttribute('aria-pressed', String(key === filter));
     tabs.append(tab);
   }
-  head.append(element('h1', '', '我的投票'), tabs);
+  head.append(element('h1', '', m.mine), tabs);
   const list = element('div', 'history');
   const entries = historyEntries().filter(record => filter === 'created' ? record.ownerToken : record.voted);
-  mine.replaceChildren(head, element('p', 'small', '仅显示此浏览器保存的记录。'), list);
+  mine.replaceChildren(head, element('p', 'small', m.historyHint), list);
   if (!entries.length) {
     const empty = element('div', 'empty-state');
     const art = element('img');
     art.alt = '';
-    art.src = 'ballot.webp';
-    empty.append(art, element('h2', '', filter === 'created' ? '还没有发起投票' : '还没有参与投票'),
-      link('发起投票', '#create', 'button primary', 'Plus'));
+    art.src = '/ballot.webp';
+    empty.append(art, element('h2', '', filter === 'created' ? m.emptyCreated : m.emptyVoted),
+      link(m.start, '#create', 'button primary', 'Plus'));
     list.append(empty);
     return;
   }
@@ -82,26 +83,30 @@ function showHistory() {
     const closed = record.closed || (record.endsAt && Date.parse(record.endsAt) <= Date.now());
     const pending = !record.createdAt;
     const tag = element('span', closed || pending ? 'status closed' : 'status',
-      pending ? '待核实' : closed ? '已结束' : '进行中');
-    const date = pending ? '打开以检查创建状态' : '创建于 ' + formatTime(record.createdAt);
+      pending ? m.pending : closed ? m.closed : m.open);
+    const date = pending ? m.check : fmt('createdAt', { time: formatTime(record.createdAt) });
     copy.append(element('strong', '', record.title), element('span', 'row-detail', date));
     row.append(copy, tag, icon('ChevronRight'));
     list.append(row);
   }
 }
 
+function resultLink(poll) {
+  return fmt(poll.hideResults ? 'waitResults' : 'viewResults', { participants: participants(poll.totalVotes) });
+}
+
 function results(poll) {
   const section = element('div');
   const heading = element('div', 'meta-row result-heading');
-  heading.append(element('strong', '', poll.closed ? '最终结果' : '投票结果'),
-    element('span', '', poll.totalVotes + ' 人参与'));
+  heading.append(element('strong', '', poll.closed ? m.final : m.results),
+    element('span', '', participants(poll.totalVotes)));
   section.append(heading);
   if (!poll.counts) {
-    const info = element('p', 'ballot-note', '投票结束后公布结果');
+    const info = element('p', 'ballot-note', m.hidden);
     section.append(info);
     if (poll.myChoices.length) {
-      const voted = poll.myChoices.map(i => poll.options[i]).join('、');
-      section.append(element('p', 'ballot-note', '你的选择为“' + voted + '”'));
+      const voted = poll.myChoices.map(i => poll.options[i]).join(locale.startsWith('zh') || locale === 'ja' ? '、' : ', ');
+      section.append(element('p', 'ballot-note', fmt('selected', { choices: voted })));
     }
     return section;
   }
@@ -115,16 +120,16 @@ function results(poll) {
     row.append(bar, element('span', '', option));
     if (poll.myChoices.includes(i)) {
       const mark = element('span', 'row-detail');
-      mark.title = '你的选择';
-      mark.setAttribute('aria-label', '你的选择');
+      mark.title = m.yourChoice;
+      mark.setAttribute('aria-label', m.yourChoice);
       mark.append(icon('Check'));
       row.append(mark);
     }
-    row.append(element('span', 'numbers', count + ' 票 (' + percent + '%)'));
+    row.append(element('span', 'numbers', voteCount(count, percent)));
     rows.append(row);
   });
   section.append(rows);
-  if (poll.multiple) section.append(element('p', 'small', '比例按参与人数计算，多选时合计可能超过 100%。'));
+  if (poll.multiple) section.append(element('p', 'small', m.percentInfo));
   return section;
 }
 
@@ -138,7 +143,7 @@ function ownerTools(poll) {
         if (isHere(poll.id)) {
           filter = 'created';
           location.hash = 'mine';
-          notify('投票已删除');
+          notify(m.deleted);
         }
       } else {
         const closed = await closePoll(poll.id);
@@ -151,12 +156,12 @@ function ownerTools(poll) {
     }
   }
   if (!poll.closed) {
-    controls.append(button('结束投票', '', () => confirmAction(
-      '提前结束投票？', '结束后将停止接收新选票，持有链接的人都可以查看最终结果。', '结束投票', () => manage(false)
+    controls.append(button(m.endPoll, '', () => confirmAction(
+      m.endConfirm, m.endInfo, m.endPoll, () => manage(false)
     ), 'CircleStop'));
   }
-  controls.append(button('删除投票', 'danger', () => confirmAction(
-    '删除投票？', '投票和全部选票将被永久删除，原有链接也会失效。', '永久删除', () => manage(true)
+  controls.append(button(m.deletePoll, 'danger', () => confirmAction(
+    m.deleteConfirm, m.deleteInfo, m.deleteForever, () => manage(true)
   ), 'Trash2'));
   return controls;
 }
@@ -166,9 +171,9 @@ function renderPoll(poll) {
   const version = ++viewVersion;
   document.title = poll.title + ' | Hachile Vote';
   const actions = element('div', 'actions');
-  actions.append(link('我的投票', '#mine', 'button back', 'ArrowLeft'),
+  actions.append(link(m.mine, '#mine', 'button back', 'ArrowLeft'),
     pollBookmark(poll.id),
-    button('分享投票', 'secondary', () => share(poll), 'Link2'));
+    button(m.sharePoll, 'secondary', () => share(poll), 'Link2'));
   const card = element('div', 'panel ballot');
   card.append(ballotHeader(poll));
   const voted = poll.myChoices.length > 0;
@@ -176,9 +181,9 @@ function renderPoll(poll) {
   if (display) {
     const stats = results(poll);
     card.append(stats);
-    if (voted) card.append(element('p', 'ballot-note', '你已参与本次投票'));
+    if (voted) card.append(element('p', 'ballot-note', m.voted));
     if (!poll.closed && !voted) {
-      card.append(button('返回投票', 'primary', () => {
+      card.append(button(m.back, 'primary', () => {
         showingResults = false;
         renderPoll(poll);
       }));
@@ -189,7 +194,7 @@ function renderPoll(poll) {
         const saved = await vote(poll.id, choices);
         if (isHere(poll.id)) {
           renderPoll(saved);
-          notify('投票成功');
+          notify(m.success);
         }
       } catch (err) {
         if (!['poll_closed', 'already_voted'].includes(err.code)) throw err;
@@ -201,9 +206,9 @@ function renderPoll(poll) {
     });
     card.append(form);
     if (poll.hideResults) {
-      card.append(element('p', 'ballot-note', poll.totalVotes + ' 人参与，结束后公布结果'));
+      card.append(element('p', 'ballot-note', resultLink(poll)));
     } else {
-      card.append(button('查看结果（' + poll.totalVotes + ' 人参与）', 'link', async () => {
+      card.append(button(resultLink(poll), 'link', async () => {
         showingResults = true;
         await openPoll(poll.id);
       }));
@@ -224,8 +229,7 @@ function renderPoll(poll) {
         renderPoll(next);
       } else if (!display) {
         const count = card.querySelector('.link, .ballot-note');
-        count.textContent = next.hideResults ? next.totalVotes + ' 人参与，结束后公布结果'
-          : '查看结果（' + next.totalVotes + ' 人参与）';
+        count.textContent = resultLink(next);
       }
     } catch (err) {
       if (version === viewVersion && err.code === 'not_found') showFailure(err, poll.id);
@@ -238,8 +242,8 @@ function showFailure(err, id) {
   clearInterval(updateTimer);
   const card = element('div', 'panel empty-state');
   card.append(element('h2', '', err.message));
-  if (err.code !== 'not_found') card.append(button('重新加载', 'secondary', () => openPoll(id), 'RefreshCw'));
-  card.append(link('发起新投票', '#create', 'button primary'));
+  if (err.code !== 'not_found') card.append(button(m.retry, 'secondary', () => openPoll(id), 'RefreshCw'));
+  card.append(link(m.newPoll, '#create', 'button primary'));
   detail.replaceChildren(card);
 }
 
@@ -247,7 +251,7 @@ async function openPoll(id) {
   const version = ++viewVersion;
   try {
     if (!/^[a-f0-9-]{36}$/.test(id)) {
-      showFailure({code: 'not_found', message: '投票链接无效'}, id);
+      showFailure({code: 'not_found', message: m.badLink}, id);
       return;
     }
     const data = created?.id === id ? created : await fetchPoll(id);
@@ -279,13 +283,13 @@ function route() {
   window.scrollTo(0, 0);
   showBookmarks(current === 'mine');
   if (current === 'poll') {
-    detail.replaceChildren(element('p', 'ballot-note', '正在打开投票…'));
+    detail.replaceChildren(element('p', 'ballot-note', m.opening));
     openPoll(hash.slice(6));
   } else if (current === 'mine') {
-    document.title = '我的投票 | Hachile Vote';
+    document.title = m.mine + ' | Hachile Vote';
     showHistory();
   } else {
-    document.title = '发起投票 | Hachile Vote';
+    document.title = m.start + ' | Hachile Vote';
   }
 }
 

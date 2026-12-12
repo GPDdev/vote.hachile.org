@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6950ee">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Créez un sondage anonyme à choix unique ou multiple avec Hachile Vote. Réglez la date de clôture et la visibilité des résultats, puis partagez le lien avec votre groupe.">
+  <title>Nouveau sondage | Hachile Vote</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try { if (localStorage.getItem('vote:theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+  </script>
+  <script type="application/json" id="messages">{"language":"Langue","meta":"Créez un sondage anonyme à choix unique ou multiple avec Hachile Vote. Réglez la date de clôture et la visibilité des résultats, puis partagez le lien avec votre groupe.","nav":"Navigation principale","start":"Nouveau sondage","mine":"Mes sondages","help":"Aide","dark":"Passer au mode sombre","light":"Passer au mode clair","create":"Créer un sondage","templateBtn":"Modèles","title":"Titre du sondage","addDesc":"Ajouter une description","hideDesc":"Masquer la description","editDesc":"Modifier la description","example":"On fait quoi ce week-end ?","descHint":"Contexte ou consignes (facultatif)","desc":"Description du sondage","choices":"Options","mode":"Type de choix","single":"Choix unique","multi":"Choix multiple","addOption":"Ajouter une option","bulk":"Ajout en lot","max":"Choix maximum","deadline":"Clôture","unlimited":"Sans limite","hour":"Dans 1 h","day":"Dans 1 jour","threeDays":"Dans 3 jours","week":"Dans 7 jours","custom":"Autre date","customLabel":"Date et heure de clôture (heure locale)","visibility":"Résultats","live":"En direct","after":"À la clôture","publish":"Créer et partager","reset":"Réinitialiser","preview":"Aperçu en direct","expand":"Agrandir l’aperçu","previewNote":"Les votes d’essai ne sont pas comptabilisés.","poll":"Détails du sondage","noscript":"Activez JavaScript pour créer un sondage ou voter.","close":"Fermer","cancel":"Annuler","multiLimit":"Jusqu’à {n} choix","ends":"Clôture le {time}","noEnd":"Sans échéance","anonymous":"Vote anonyme","submit":"Voter","maxError":"Sélectionnez au maximum {n} options.","option":"Option {n}","reorder":"Déplacez l’option {n} par glisser-déposer ou avec les flèches du clavier.","remove":"Supprimer l’option {n}","anyLimit":"Sans limite","limitCount":"{n} choix","drag":"Glissez les options ou utilisez les flèches haut et bas pour les réordonner.","trialDone":"Vote d’essai réussi. Il ne sera pas comptabilisé.","trialAgain":"Refaire un essai","hidden":"Les résultats seront publiés à la clôture.","noTitle":"Saisissez un titre.","duplicate":"Modifiez les options en double.","tooFew":"Saisissez au moins deux options différentes.","future":"Choisissez une date de clôture à venir.","bulkHint":"Une option par ligne, 20 au maximum","bulkLabel":"Liste des options","bulkInfo":"Les options existantes sont conservées. Les lignes vides et les doublons sont ignorés.","bulkEmpty":"Saisissez au moins une nouvelle option.","tooMany":"Le sondage peut contenir jusqu’à 20 options.","tooLong":"Chaque option est limitée à 100 caractères.","bulkTitle":"Ajouter plusieurs options","useTemplate":"Utiliser ce modèle ?","replaceDraft":"Le modèle remplacera le contenu et les réglages actuels.","chooseTemplate":"Choisir un modèle","resetPoll":"Réinitialiser le sondage ?","resetInfo":"Le contenu sera effacé et les réglages par défaut seront rétablis.","resetConfirm":"Réinitialiser","pollPreview":"Aperçu du sondage","trialInfo":"Ce vote d’essai ne sera pas comptabilisé.","creating":"Création en cours…","pollLink":"Lien du sondage","copy":"Copier le lien","copied":"Lien du sondage copié","copyManual":"Copiez le lien ci-dessus manuellement.","share":"Partager","intro":"Envoyez le lien à vos amis. Toute personne qui le reçoit peut voter.","created":"Sondage créé","sharePoll":"Partager le sondage","myCreated":"Créés par moi","myVoted":"Mes participations","historyHint":"Seuls les sondages enregistrés dans ce navigateur apparaissent ici.","emptyCreated":"Vous n’avez créé aucun sondage.","emptyVoted":"Vous n’avez encore participé à aucun sondage.","pending":"À vérifier","closed":"Clos","open":"En cours","check":"Ouvrir pour vérifier la création du sondage","createdAt":"Créé le {time}","final":"Résultats définitifs","results":"Résultats du sondage","participants":"{n} participants","participantsOne":"{n} participant","selected":"Vous avez choisi « {choices} »","yourChoice":"Votre choix","votes":"{n} voix ({percent})","votesOne":"{n} voix ({percent})","percentInfo":"Les pourcentages sont calculés sur le nombre de participants. En cas de choix multiple, le total peut dépasser 100 %.","deleted":"Sondage supprimé","endPoll":"Clore le sondage","endConfirm":"Clore le sondage maintenant ?","endInfo":"Le vote sera clos. Toute personne disposant du lien pourra consulter les résultats définitifs.","deletePoll":"Supprimer le sondage","deleteConfirm":"Supprimer le sondage ?","deleteInfo":"Le sondage et tous les votes seront définitivement supprimés. Le lien cessera de fonctionner.","deleteForever":"Supprimer définitivement","voted":"Vous avez déjà voté.","back":"Retour au sondage","success":"Vote enregistré","waitResults":"{participants}. Résultats à la clôture.","viewResults":"Voir les résultats ({participants})","retry":"Recharger","newPoll":"Nouveau sondage","badLink":"Lien de sondage invalide","opening":"Ouverture du sondage…","errors":{"invalid_title":"Le titre doit comporter entre 1 et 100 caractères.","invalid_description":"La description est limitée à 1 000 caractères.","invalid_options":"Saisissez de 2 à 20 options différentes de 100 caractères maximum chacune.","invalid_choices":"Sélectionnez une ou plusieurs options valides.","invalid_deadline":"La date de clôture est passée. Choisissez-en une autre.","already_voted":"Un vote a déjà été enregistré depuis ce navigateur pour ce sondage.","poll_closed":"Le sondage est clos.","forbidden":"Clé de gestion invalide. Utilisez le navigateur qui a servi à créer le sondage.","not_found":"Ce sondage n’existe pas ou a été supprimé.","rate_limited":"Trop de requêtes. Réessayez dans un instant.","storage":"Autorisez ce site à enregistrer les clés de vote dans votre navigateur.","id_conflict":"Les données du sondage ont changé. Renvoyez le formulaire.","network":"Le service de vote est temporairement inaccessible. Réessayez plus tard."},"faq":[["Comment créer un sondage ?","Saisissez un titre et au moins deux options différentes. Choisissez le mode de réponse, unique ou multiple. Une fois le sondage créé, copiez le lien et envoyez-le à vos amis. Toute personne qui le reçoit peut ouvrir le sondage et transmettre le lien."],["Faut-il se connecter pour voter ?","Vous pouvez voter sans compte ni nom. Chaque clé enregistrée dans le navigateur permet un seul vote par sondage. Une fois envoyé, le vote est définitif. Si vous changez d’appareil, utilisez une fenêtre privée ou effacez les données du navigateur, vous serez compté comme un nouveau participant."],["Qui peut voir les résultats ?","En mode « En direct », toute personne ayant le lien peut voir le nombre de voix par option. En mode « À la clôture », seul le nombre de participants est visible pendant le vote, même pour la personne qui a créé le sondage. En cas de choix multiple, le pourcentage de chaque option se calcule sur le nombre de participants."],["Comment retrouver ou gérer un sondage ?","Ouvrez « Mes sondages » dans le navigateur utilisé pour créer le sondage. Vous pouvez y copier le lien, clore le vote ou supprimer définitivement le sondage. La clé de gestion est conservée uniquement dans ce navigateur. Si vous effacez les données du site, vous perdrez vos droits de gestion."],["Quel fuseau horaire est utilisé pour la clôture ?","Vous choisissez la date et l’heure dans le fuseau horaire de votre appareil. Chaque participant voit l’heure locale correspondante sur son appareil. Sans échéance, la personne qui a créé le sondage peut le clore manuellement."]],"templates":[{"name":"Sortie en équipe","title":"Que fait-on en équipe ce week-end ?","options":["Camping","Soirée jeux de société","Escape game"]},{"name":"Disponibilités","title":"Quels créneaux vous conviennent pour la réunion ?","options":["Vendredi soir","Samedi matin","Samedi après-midi","Dimanche soir"]},{"name":"Repas en groupe","title":"Qu’est-ce qu’on mange ensemble aujourd’hui ?","options":["Fondue chinoise","Grillades","Cuisine maison"]},{"name":"Vote sur une proposition","title":"Faut-il adopter cette proposition pour notre communauté ?","options":["Pour","Contre","Abstention"]}],"warning":"Toute personne disposant du lien peut consulter et partager le sondage. Ne saisissez aucune information sensible.","terms":"Conditions d’utilisation et confidentialité","privacyTitle":"Conditions d’utilisation des sondages et protection de la vie privée","policyContent":"Cet outil sert à recueillir des avis au quotidien. Publiez uniquement du contenu que vous avez le droit de partager. Ne demandez aucune information privée dans la question, les options ou la description. Le lien du sondage peut être transmis à d’autres personnes. Considérez donc le contenu du sondage comme public.","policyStorage":"Vous pouvez voter sans indiquer votre nom. Pour chaque sondage, le serveur conserve les bulletins de vote et les empreintes cryptographiques des clés d’accès. Les clés des visiteurs et leur historique sont enregistrés dans le navigateur. Changer d’appareil ou effacer les données du site peut permettre de voter plusieurs fois. Ces résultats ne conviennent pas aux scrutins officiels nécessitant une vérification d’identité.","policyControl":"Une fois envoyé, votre vote est définitif. Toute personne ayant le lien peut consulter les résultats agrégés au moment prévu par la personne qui a créé le sondage. Celle-ci peut clore le vote par anticipation ou supprimer le sondage dans « Mes sondages ». Effacer les données du navigateur entraîne la perte de la clé de gestion sans supprimer automatiquement les données du serveur.","report":"Pour signaler un sondage ou demander sa suppression, envoyez le lien et le motif de votre demande à {contact}. Ne transmettez pas les clés enregistrées dans votre navigateur.","contact":"la personne responsable du site"}</script>
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap head">
+      <a class="brand" href="#create"><img src="/mark.svg" width="42" height="42" alt=""><span>Hachile <b>Vote</b></span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#create" id="nav-create" aria-current="page"><i data-icon="SquarePen"></i>Nouveau sondage</a>
+        <a href="#mine" id="nav-mine"><i data-icon="History"></i>Mes sondages</a>
+      </nav>
+      <div class="toolbar">
+        <label class="language" title="Langue">
+          <i data-icon="Globe"></i>
+          <span aria-hidden="true">Français</span>
+          <i data-icon="ChevronDown"></i>
+          <select id="language" aria-label="Langue" autocomplete="off">
+            <option lang="zh-CN" value="/">简体中文</option>
+            <option lang="zh-TW" value="/fz/">繁體中文</option>
+            <option lang="en" value="/en/">English</option>
+            <option lang="ja" value="/ja/">日本語</option>
+            <option lang="ko" value="/ko/">한국어</option>
+            <option lang="de" value="/de/">Deutsch</option>
+            <option lang="fr" value="/fr/" selected>Français</option>
+            <option lang="it" value="/it/">Italiano</option>
+          </select>
+        </label>
+        <button class="plain" id="help" aria-label="Aide"><i data-icon="CircleHelp"></i><span>Aide</span></button>
+        <span class="rule"></span>
+        <button class="plain icon-btn" id="theme" aria-label="Passer au mode sombre"><i data-icon="Moon"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="create" class="workspace">
+      <form id="composer" class="panel" novalidate>
+        <div class="form-head">
+          <h1>Créer un sondage<span class="rays" aria-hidden="true"></span></h1>
+          <button type="button" class="template-btn" id="templates"><i data-icon="LayoutTemplate"></i>Modèles<i data-icon="ChevronDown"></i></button>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <label for="title">Titre du sondage <span class="required">*</span></label>
+            <button type="button" class="text-action" id="add-description" aria-expanded="false" aria-controls="description"><i data-icon="Plus"></i>Ajouter une description</button>
+          </div>
+          <div class="input-row">
+            <input id="title" name="title" required maxlength="100" placeholder="On fait quoi ce week-end ?" autocomplete="off">
+            <span class="counter" id="title-length">0 / 100</span>
+          </div>
+          <textarea id="description" rows="3" maxlength="1000" placeholder="Contexte ou consignes (facultatif)" aria-label="Description du sondage" hidden></textarea>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <span id="choices-label" class="label">Options <span class="required">*</span></span>
+            <div class="segment" role="group" aria-label="Type de choix">
+              <button type="button" aria-pressed="true" id="single"><i data-icon="CircleCheckBig"></i>Choix unique</button>
+              <button type="button" aria-pressed="false" id="multiple"><i data-icon="SquareCheckBig"></i>Choix multiple</button>
+            </div>
+          </div>
+          <div id="options" role="group" aria-labelledby="choices-label"></div>
+          <div class="option-actions">
+            <button type="button" id="add-option"><i data-icon="Plus"></i>Ajouter une option</button>
+            <button type="button" id="bulk"><i data-icon="ListPlus"></i>Ajout en lot</button>
+          </div>
+          <div id="limit-row" class="setting" hidden>
+            <label for="limit"><i data-icon="ListChecks"></i>Choix maximum</label>
+            <div class="select"><select id="limit" aria-label="Choix maximum"></select><i data-icon="ChevronDown"></i></div>
+          </div>
+        </div>
+        <div class="settings">
+          <div class="setting">
+            <label for="deadline"><i data-icon="Clock3"></i>Clôture</label>
+            <div class="select"><select id="deadline">
+              <option value="0">Sans limite</option>
+              <option value="1">Dans 1 h</option>
+              <option value="24">Dans 1 jour</option>
+              <option value="72">Dans 3 jours</option>
+              <option value="168">Dans 7 jours</option>
+              <option value="custom">Autre date</option>
+            </select><i data-icon="ChevronDown"></i></div>
+          </div>
+          <input type="datetime-local" id="custom-time" aria-label="Date et heure de clôture (heure locale)" hidden>
+          <div class="setting">
+            <label for="visibility"><i data-icon="ChartNoAxesColumn"></i>Résultats</label>
+            <div class="select"><select id="visibility">
+              <option value="live">En direct</option>
+              <option value="end">À la clôture</option>
+            </select><i data-icon="ChevronDown"></i></div>
+          </div>
+        </div>
+        <p class="small warning">Toute personne disposant du lien peut consulter et partager le sondage. Ne saisissez aucune information sensible. <button type="button" id="vote-notice" aria-controls="vote-terms">Conditions d’utilisation et confidentialité</button></p>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="primary" id="publish"><i data-icon="Send"></i>Créer et partager</button>
+          <button type="button" id="reset" class="secondary"><i data-icon="RotateCcw"></i>Réinitialiser</button>
+        </div>
+      </form>
+      <aside class="preview" id="preview" aria-label="Aperçu en direct">
+        <div class="preview-heading">
+          <h2><i data-icon="Eye"></i>Aperçu en direct</h2>
+          <button type="button" class="icon-btn" id="expand" aria-label="Agrandir l’aperçu" title="Agrandir l’aperçu"><i data-icon="Maximize2"></i></button>
+        </div>
+        <div class="preview-art"><img src="/ballot.webp" width="780" height="520" fetchpriority="high" alt=""></div>
+        <div class="ballot" id="sample"></div>
+        <p class="preview-note"><i data-icon="ShieldCheck"></i>Les votes d’essai ne sont pas comptabilisés.</p>
+      </aside>
+    </div>
+    <section id="mine" class="panel narrow" aria-label="Mes sondages" hidden></section>
+    <section id="poll" class="narrow" aria-label="Détails du sondage" hidden></section>
+    <noscript>Activez JavaScript pour créer un sondage ou voter.</noscript>
+  </main>
+  <details class="wrap" id="vote-terms">
+    <summary>Conditions d’utilisation des sondages et protection de la vie privée</summary>
+    <p>Cet outil sert à recueillir des avis au quotidien. Publiez uniquement du contenu que vous avez le droit de partager. Ne demandez aucune information privée dans la question, les options ou la description. Le lien du sondage peut être transmis à d’autres personnes. Considérez donc le contenu du sondage comme public.</p>
+    <p>Vous pouvez voter sans indiquer votre nom. Pour chaque sondage, le serveur conserve les bulletins de vote et les empreintes cryptographiques des clés d’accès. Les clés des visiteurs et leur historique sont enregistrés dans le navigateur. Changer d’appareil ou effacer les données du site peut permettre de voter plusieurs fois. Ces résultats ne conviennent pas aux scrutins officiels nécessitant une vérification d’identité.</p>
+    <p>Une fois envoyé, votre vote est définitif. Toute personne ayant le lien peut consulter les résultats agrégés au moment prévu par la personne qui a créé le sondage. Celle-ci peut clore le vote par anticipation ou supprimer le sondage dans « Mes sondages ». Effacer les données du navigateur entraîne la perte de la clé de gestion sans supprimer automatiquement les données du serveur.</p>
+    <p>Pour signaler un sondage ou demander sa suppression, envoyez le lien et le motif de votre demande à <a href="mailto:hejiale.ai@outlook.com">la personne responsable du site</a>. Ne transmettez pas les clés enregistrées dans votre navigateur.</p>
+  </details>
+  <footer class="wrap">© 2026 Hachile Vote</footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button id="dismiss" class="icon-btn" type="button" aria-label="Fermer"><i data-icon="X"></i></button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

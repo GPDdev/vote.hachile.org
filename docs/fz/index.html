@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6950ee">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="用 Hachile Vote 發起匿名投票，設定單選或複選、截止時間與結果公開方式，再將連結分享給社群。">
+  <title>發起投票 | Hachile Vote</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try { if (localStorage.getItem('vote:theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+  </script>
+  <script type="application/json" id="messages">{"language":"語言","meta":"用 Hachile Vote 發起匿名投票，設定單選或複選、截止時間與結果公開方式，再將連結分享給社群。","nav":"主選單","start":"發起投票","mine":"我的投票","help":"使用說明","dark":"切換至深色模式","light":"切換至淺色模式","create":"建立投票","templateBtn":"使用範本","title":"投票標題","addDesc":"新增說明","hideDesc":"收合說明","editDesc":"編輯說明","example":"例如：週末去哪裡？","descHint":"補充投票背景或說明（選填）","desc":"投票說明","choices":"投票選項","mode":"選擇方式","single":"單選","multi":"複選","addOption":"新增選項","bulk":"批次新增","max":"最多可選","deadline":"截止時間","unlimited":"不限制","hour":"1 小時後","day":"1 天後","threeDays":"3 天後","week":"7 天後","custom":"自訂時間","customLabel":"自訂截止時間（當地時間）","visibility":"結果公開時間","live":"即時公開","after":"結束後公開","publish":"建立並分享","reset":"重設","preview":"即時預覽","expand":"放大預覽","previewNote":"預覽中的投票不會計入結果","poll":"投票詳情","noscript":"請啟用 JavaScript 以建立及參與投票。","close":"關閉","cancel":"取消","multiLimit":"複選，最多 {n} 項","ends":"{time} 截止","noEnd":"不限時間","anonymous":"匿名投票","submit":"送出投票","maxError":"最多可選 {n} 項","option":"選項 {n}","reorder":"拖曳或用方向鍵調整選項 {n} 的順序","remove":"刪除選項 {n}","anyLimit":"不限項數","limitCount":"{n} 項","drag":"拖曳排序，也可使用上下方向鍵","trialDone":"試投成功，未計入正式結果","trialAgain":"重新試投","hidden":"投票結束後公布結果","noTitle":"請輸入投票標題。","duplicate":"選項不能重複，請修改相同的內容。","tooFew":"請填寫至少兩個不同的選項。","future":"請選擇晚於目前時間的截止時間。","bulkHint":"每行一個選項，最多 20 項","bulkLabel":"批次輸入選項","bulkInfo":"保留現有選項，自動略過空白行和重複項目。","bulkEmpty":"請輸入新選項。","tooMany":"合計最多可新增 20 項。","tooLong":"每個選項最多 100 個字元。","bulkTitle":"批次新增選項","useTemplate":"使用範本？","replaceDraft":"範本將取代目前的內容與設定。","chooseTemplate":"選擇範本","resetPoll":"重設投票？","resetInfo":"將清空已填寫的內容並還原預設值。","resetConfirm":"確認重設","pollPreview":"投票預覽","trialInfo":"試投不會計入結果。","creating":"正在建立…","pollLink":"投票連結","copy":"複製連結","copied":"已複製投票連結","copyManual":"請手動複製上方連結","share":"分享","intro":"把連結傳給朋友，收到連結的人都可以參與。","created":"已建立投票","sharePoll":"分享投票","myCreated":"我發起的","myVoted":"我參與的","historyHint":"僅顯示這個瀏覽器儲存的紀錄。","emptyCreated":"尚未發起投票","emptyVoted":"尚未參與投票","pending":"待確認","closed":"已結束","open":"進行中","check":"開啟以確認投票是否已建立","createdAt":"建立於 {time}","final":"最終結果","results":"投票結果","participants":"{n} 人參與","participantsOne":"{n} 人參與","selected":"你選擇了「{choices}」","yourChoice":"你的選擇","votes":"{n} 票 ({percent})","votesOne":"{n} 票 ({percent})","percentInfo":"比例依參與人數計算，複選時合計可能超過 100%。","deleted":"已刪除投票","endPoll":"結束投票","endConfirm":"提前結束投票？","endInfo":"結束後將停止接受投票，持有連結的人都可以查看最終結果。","deletePoll":"刪除投票","deleteConfirm":"刪除投票？","deleteInfo":"投票與所有選票將永久刪除，原有連結也會失效。","deleteForever":"永久刪除","voted":"你已參與這次投票","back":"返回投票","success":"投票成功","waitResults":"{participants}，結束後公布結果","viewResults":"查看結果（{participants}）","retry":"重新載入","newPoll":"發起新投票","badLink":"投票連結無效","opening":"正在開啟投票…","errors":{"invalid_title":"標題長度應為 1 至 100 個字元。","invalid_description":"說明最多 1000 個字元。","invalid_options":"請填寫 2 至 20 個不同的選項，每項最多 100 個字元。","invalid_choices":"請選擇有效的投票選項。","invalid_deadline":"截止時間已過，請重新設定。","already_voted":"此瀏覽器已參與過這次投票。","poll_closed":"投票已結束。","forbidden":"管理憑證無效，請使用建立投票時的瀏覽器操作。","not_found":"這場投票不存在或已被刪除。","rate_limited":"操作過於頻繁，請稍後再試。","storage":"請允許瀏覽器儲存網站資料，以保留投票憑證。","id_conflict":"投票內容有變動，請重新送出。","network":"暫時無法連線至投票服務，請稍後再試。"},"faq":[["怎麼發起投票？","填寫標題和至少兩個不同的選項，選擇單選或複選。建立後，複製投票連結傳給朋友。取得連結的人都能開啟投票並轉傳。"],["投票需要登入嗎？","無須登入或填寫姓名。每份瀏覽器憑證在同一場投票中只能投一次，送出後無法修改。更換裝置、使用無痕視窗或清除瀏覽器資料後，系統會將你視為新的參與者。"],["誰能看到結果？","即時公開時，持有連結的人都能查看總票數與各選項的得票數。選擇結束後公開時，投票結束前所有人都只能看到參與人數，包含發起人。複選題以參與人數計算各項比例。"],["如何找回或管理投票？","在建立投票時使用的瀏覽器中開啟「我的投票」，即可複製連結、提前結束或永久刪除投票。管理憑證只儲存在這個瀏覽器，清除網站資料後會失去管理權限。"],["截止時間如何計算？","自訂時間以裝置的時區為準，每位參與者看到的是自己的當地時間。未設定截止時間時，發起人可以手動結束。"]],"templates":[{"name":"團體活動","title":"週末大家想去哪裡？","options":["戶外露營","桌遊派對","密室逃脫"]},{"name":"安排時間","title":"哪些時段方便開會？","options":["週五晚上","週六上午","週六下午","週日晚上"]},{"name":"聚餐選擇","title":"今天聚餐吃什麼？","options":["火鍋","燒烤","家常菜"]},{"name":"提案表決","title":"是否通過這項社群提案？","options":["贊成","反對","棄權"]}],"warning":"取得連結的人都能查看並轉傳投票。請勿填寫敏感資訊。","terms":"使用條款與隱私說明","privacyTitle":"投票使用條款與隱私說明","policyContent":"本工具適合日常意見徵集。請只發布有權分享的內容，請勿在問題、選項或說明中蒐集個人隱私。投票連結可轉傳，請將投票內容視為公開資訊。","policyStorage":"無須填寫姓名。伺服器會分別為每場投票儲存選票與憑證雜湊值。訪客憑證和歷史紀錄儲存在瀏覽器中，更換裝置或清除網站資料可能導致重複投票。結果不適用於需要核實身分的正式表決。","policyControl":"投票送出後無法更改。持有連結的人可依發起人設定的時間查看統計結果。發起人可在「我的投票」中提前結束或刪除投票。清除瀏覽器資料不會自動刪除伺服器上的紀錄，還會遺失管理憑證。","report":"如需檢舉或申請刪除，請將投票連結和原因寄給{contact}。請勿傳送瀏覽器憑證。","contact":"維護人員"}</script>
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap head">
+      <a class="brand" href="#create"><img src="/mark.svg" width="42" height="42" alt=""><span>Hachile <b>Vote</b></span></a>
+      <nav aria-label="主選單">
+        <a href="#create" id="nav-create" aria-current="page"><i data-icon="SquarePen"></i>發起投票</a>
+        <a href="#mine" id="nav-mine"><i data-icon="History"></i>我的投票</a>
+      </nav>
+      <div class="toolbar">
+        <label class="language" title="語言">
+          <i data-icon="Globe"></i>
+          <span aria-hidden="true">繁體中文</span>
+          <i data-icon="ChevronDown"></i>
+          <select id="language" aria-label="語言" autocomplete="off">
+            <option lang="zh-CN" value="/">简体中文</option>
+            <option lang="zh-TW" value="/fz/" selected>繁體中文</option>
+            <option lang="en" value="/en/">English</option>
+            <option lang="ja" value="/ja/">日本語</option>
+            <option lang="ko" value="/ko/">한국어</option>
+            <option lang="de" value="/de/">Deutsch</option>
+            <option lang="fr" value="/fr/">Français</option>
+            <option lang="it" value="/it/">Italiano</option>
+          </select>
+        </label>
+        <button class="plain" id="help" aria-label="使用說明"><i data-icon="CircleHelp"></i><span>使用說明</span></button>
+        <span class="rule"></span>
+        <button class="plain icon-btn" id="theme" aria-label="切換至深色模式"><i data-icon="Moon"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="create" class="workspace">
+      <form id="composer" class="panel" novalidate>
+        <div class="form-head">
+          <h1>建立投票<span class="rays" aria-hidden="true"></span></h1>
+          <button type="button" class="template-btn" id="templates"><i data-icon="LayoutTemplate"></i>使用範本<i data-icon="ChevronDown"></i></button>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <label for="title">投票標題 <span class="required">*</span></label>
+            <button type="button" class="text-action" id="add-description" aria-expanded="false" aria-controls="description"><i data-icon="Plus"></i>新增說明</button>
+          </div>
+          <div class="input-row">
+            <input id="title" name="title" required maxlength="100" placeholder="例如：週末去哪裡？" autocomplete="off">
+            <span class="counter" id="title-length">0 / 100</span>
+          </div>
+          <textarea id="description" rows="3" maxlength="1000" placeholder="補充投票背景或說明（選填）" aria-label="投票說明" hidden></textarea>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <span id="choices-label" class="label">投票選項 <span class="required">*</span></span>
+            <div class="segment" role="group" aria-label="選擇方式">
+              <button type="button" aria-pressed="true" id="single"><i data-icon="CircleCheckBig"></i>單選</button>
+              <button type="button" aria-pressed="false" id="multiple"><i data-icon="SquareCheckBig"></i>複選</button>
+            </div>
+          </div>
+          <div id="options" role="group" aria-labelledby="choices-label"></div>
+          <div class="option-actions">
+            <button type="button" id="add-option"><i data-icon="Plus"></i>新增選項</button>
+            <button type="button" id="bulk"><i data-icon="ListPlus"></i>批次新增</button>
+          </div>
+          <div id="limit-row" class="setting" hidden>
+            <label for="limit"><i data-icon="ListChecks"></i>最多可選</label>
+            <div class="select"><select id="limit" aria-label="最多可選"></select><i data-icon="ChevronDown"></i></div>
+          </div>
+        </div>
+        <div class="settings">
+          <div class="setting">
+            <label for="deadline"><i data-icon="Clock3"></i>截止時間</label>
+            <div class="select"><select id="deadline">
+              <option value="0">不限制</option>
+              <option value="1">1 小時後</option>
+              <option value="24">1 天後</option>
+              <option value="72">3 天後</option>
+              <option value="168">7 天後</option>
+              <option value="custom">自訂時間</option>
+            </select><i data-icon="ChevronDown"></i></div>
+          </div>
+          <input type="datetime-local" id="custom-time" aria-label="自訂截止時間（當地時間）" hidden>
+          <div class="setting">
+            <label for="visibility"><i data-icon="ChartNoAxesColumn"></i>結果公開時間</label>
+            <div class="select"><select id="visibility">
+              <option value="live">即時公開</option>
+              <option value="end">結束後公開</option>
+            </select><i data-icon="ChevronDown"></i></div>
+          </div>
+        </div>
+        <p class="small warning">取得連結的人都能查看並轉傳投票。請勿填寫敏感資訊。 <button type="button" id="vote-notice" aria-controls="vote-terms">使用條款與隱私說明</button></p>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="primary" id="publish"><i data-icon="Send"></i>建立並分享</button>
+          <button type="button" id="reset" class="secondary"><i data-icon="RotateCcw"></i>重設</button>
+        </div>
+      </form>
+      <aside class="preview" id="preview" aria-label="即時預覽">
+        <div class="preview-heading">
+          <h2><i data-icon="Eye"></i>即時預覽</h2>
+          <button type="button" class="icon-btn" id="expand" aria-label="放大預覽" title="放大預覽"><i data-icon="Maximize2"></i></button>
+        </div>
+        <div class="preview-art"><img src="/ballot.webp" width="780" height="520" fetchpriority="high" alt=""></div>
+        <div class="ballot" id="sample"></div>
+        <p class="preview-note"><i data-icon="ShieldCheck"></i>預覽中的投票不會計入結果</p>
+      </aside>
+    </div>
+    <section id="mine" class="panel narrow" aria-label="我的投票" hidden></section>
+    <section id="poll" class="narrow" aria-label="投票詳情" hidden></section>
+    <noscript>請啟用 JavaScript 以建立及參與投票。</noscript>
+  </main>
+  <details class="wrap" id="vote-terms">
+    <summary>投票使用條款與隱私說明</summary>
+    <p>本工具適合日常意見徵集。請只發布有權分享的內容，請勿在問題、選項或說明中蒐集個人隱私。投票連結可轉傳，請將投票內容視為公開資訊。</p>
+    <p>無須填寫姓名。伺服器會分別為每場投票儲存選票與憑證雜湊值。訪客憑證和歷史紀錄儲存在瀏覽器中，更換裝置或清除網站資料可能導致重複投票。結果不適用於需要核實身分的正式表決。</p>
+    <p>投票送出後無法更改。持有連結的人可依發起人設定的時間查看統計結果。發起人可在「我的投票」中提前結束或刪除投票。清除瀏覽器資料不會自動刪除伺服器上的紀錄，還會遺失管理憑證。</p>
+    <p>如需檢舉或申請刪除，請將投票連結和原因寄給<a href="mailto:hejiale.ai@outlook.com">維護人員</a>。請勿傳送瀏覽器憑證。</p>
+  </details>
+  <footer class="wrap">© 2026 Hachile Vote</footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button id="dismiss" class="icon-btn" type="button" aria-label="關閉"><i data-icon="X"></i></button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

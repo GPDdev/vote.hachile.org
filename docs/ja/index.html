@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6950ee">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Hachile Vote で匿名投票を作成。単一選択・複数選択、締切、結果の公開タイミングを設定して、リンクをコミュニティで共有できます。">
+  <title>投票を作る | Hachile Vote</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    try { if (localStorage.getItem('vote:theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+  </script>
+  <script type="application/json" id="messages">{"language":"言語","meta":"Hachile Vote で匿名投票を作成。単一選択・複数選択、締切、結果の公開タイミングを設定して、リンクをコミュニティで共有できます。","nav":"メインナビゲーション","start":"投票を作る","mine":"自分の投票","help":"使い方","dark":"ダークモードに切り替え","light":"ライトモードに切り替え","create":"投票の作成","templateBtn":"テンプレートを使う","title":"投票タイトル","addDesc":"説明を追加","hideDesc":"説明を閉じる","editDesc":"説明を編集","example":"例：週末は何をする？","descHint":"投票の背景や補足を入力（任意）","desc":"投票の説明","choices":"選択肢","mode":"選択方法","single":"単一選択","multi":"複数選択","addOption":"選択肢を追加","bulk":"一括追加","max":"選択数の上限","deadline":"締切","unlimited":"期限なし","hour":"1時間後","day":"1日後","threeDays":"3日後","week":"7日後","custom":"日時を指定","customLabel":"締切日時（現地時間）","visibility":"結果の公開","live":"リアルタイム","after":"終了後に公開","publish":"作成して共有","reset":"リセット","preview":"ライブプレビュー","expand":"プレビューを拡大","previewNote":"プレビューでの投票は集計されません","poll":"投票の詳細","noscript":"投票の作成や参加には JavaScript を有効にしてください。","close":"閉じる","cancel":"キャンセル","multiLimit":"複数選択（最大{n}件）","ends":"{time} 締切","noEnd":"締切なし","anonymous":"匿名投票","submit":"投票する","maxError":"選択できるのは{n}件までです","option":"選択肢 {n}","reorder":"ドラッグまたは矢印キーで選択肢 {n} を移動","remove":"選択肢 {n} を削除","anyLimit":"上限なし","limitCount":"{n}件","drag":"ドラッグまたは上下の矢印キーで並べ替え","trialDone":"お試し投票が完了しました。結果には反映されません","trialAgain":"もう一度試す","hidden":"投票終了後に結果を公開します","noTitle":"投票タイトルを入力してください。","duplicate":"同じ選択肢があります。内容を変更してください。","tooFew":"異なる選択肢を2つ以上入力してください。","future":"現在より後の日時を指定してください。","bulkHint":"1行に1つずつ、最大20件まで","bulkLabel":"一括追加する選択肢","bulkInfo":"入力済みの選択肢は残ります。空行や重複する項目はスキップします。","bulkEmpty":"新しい選択肢を入力してください。","tooMany":"選択肢は合計20件まで追加できます。","tooLong":"各選択肢は100文字以内で入力してください。","bulkTitle":"選択肢を一括追加","useTemplate":"テンプレートを使いますか？","replaceDraft":"今の内容と設定はテンプレートで置き換えられます。","chooseTemplate":"テンプレートを選択","resetPoll":"投票をリセットしますか？","resetInfo":"入力内容をすべて消去し、設定を初期値に戻します。","resetConfirm":"リセットする","pollPreview":"投票プレビュー","trialInfo":"お試し投票は集計されません。","creating":"作成中…","pollLink":"投票リンク","copy":"リンクをコピー","copied":"投票リンクをコピーしました","copyManual":"上のリンクを手動でコピーしてください","share":"共有","intro":"友だちにリンクを送ってみましょう。リンクを持っている人なら誰でも参加できます。","created":"投票を作成しました","sharePoll":"投票を共有","myCreated":"作成した投票","myVoted":"参加した投票","historyHint":"このブラウザに保存された履歴のみ表示します。","emptyCreated":"作成した投票はまだありません","emptyVoted":"参加した投票はまだありません","pending":"未確認","closed":"終了","open":"受付中","check":"開いて作成状況を確認","createdAt":"{time} 作成","final":"最終結果","results":"投票結果","participants":"{n}人が参加","participantsOne":"{n}人が参加","selected":"選んだ項目は「{choices}」です","yourChoice":"あなたの選択","votes":"{n}票（{percent}）","votesOne":"{n}票（{percent}）","percentInfo":"割合は参加者数を基準に計算します。複数選択では合計が100%を超えることがあります。","deleted":"投票を削除しました","endPoll":"投票を終了","endConfirm":"今すぐ投票を終了しますか？","endInfo":"投票の受付を終了し、リンクを持っている全員に最終結果を公開します。","deletePoll":"投票を削除","deleteConfirm":"投票を削除しますか？","deleteInfo":"投票とすべての回答は完全に削除され、共有済みのリンクも無効になります。","deleteForever":"完全に削除","voted":"この投票には参加済みです","back":"投票に戻る","success":"投票しました","waitResults":"{participants}。結果は終了後に公開します","viewResults":"結果を見る（{participants}）","retry":"再読み込み","newPoll":"新しい投票を作る","badLink":"投票リンクが無効です","opening":"投票を開いています…","errors":{"invalid_title":"タイトルは1〜100文字で入力してください。","invalid_description":"説明は1000文字以内で入力してください。","invalid_options":"異なる選択肢を2〜20件、各100文字以内で入力してください。","invalid_choices":"有効な選択肢を選んでください。","invalid_deadline":"締切を過ぎています。日時を設定し直してください。","already_voted":"このブラウザからはすでに投票済みです。","poll_closed":"投票は終了しました。","forbidden":"管理権限を確認できません。投票を作成したブラウザで操作してください。","not_found":"この投票は存在しないか、削除されました。","rate_limited":"操作が多すぎます。少し待ってからもう一度お試しください。","storage":"投票の認証情報を保存するため、ブラウザでサイトデータの保存を許可してください。","id_conflict":"作成内容が変更されました。もう一度送信してください。","network":"投票サービスに接続できません。しばらくしてからもう一度お試しください。"},"faq":[["投票を作るには？","タイトルと異なる選択肢を2つ以上入力し、単一選択か複数選択を選びます。作成したら投票リンクをコピーして友だちに送りましょう。リンクを受け取った人は誰でも投票を開いたり、ほかの人に転送したりできます。"],["投票するにはログインが必要ですか？","ログインも名前の入力も不要です。ブラウザに保存された認証情報ごとに、同じ投票には1回だけ参加できます。投票後の変更はできません。端末を変えたり、プライベートウィンドウを使ったり、ブラウザのデータを消去したりすると、別の参加者として扱われます。"],["誰が結果を見られますか？","「リアルタイム」を選ぶと、リンクを持っている人は誰でも集計結果を確認できます。「終了後に公開」を選ぶと、投票が終わるまでは作成者を含め全員に参加者数だけが表示されます。複数選択の場合、各選択肢の割合は参加者数を基準に計算します。"],["作成した投票を確認・管理するには？","作成時と同じブラウザで「自分の投票」を開くと、リンクのコピー、投票の早期終了、完全削除ができます。管理用の認証情報はそのブラウザにのみ保存されます。サイトデータを消去すると管理できなくなります。"],["締切の時刻はどの地域が基準ですか？","締切を指定するときは、お使いの端末のタイムゾーンが基準になります。参加者にはそれぞれの現地時間で表示されます。締切を設定しない場合は、作成者が手動で終了できます。"]],"templates":[{"name":"親睦イベント","title":"週末はみんなで何をする？","options":["キャンプ","ボードゲーム会","脱出ゲーム"]},{"name":"日程調整","title":"会議に参加できる時間帯は？","options":["金曜の夜","土曜の午前","土曜の午後","日曜の夜"]},{"name":"食事会","title":"今日の食事会は何を食べる？","options":["火鍋","バーベキュー","家庭料理"]},{"name":"提案の採決","title":"今回のコミュニティの提案を承認しますか？","options":["賛成","反対","棄権"]}],"warning":"リンクを持っている人は誰でも投票を閲覧・転送できます。機密情報や個人のプライバシーに関わる情報は入力しないでください。","terms":"利用規約とプライバシーについて","privacyTitle":"投票の利用規約とプライバシーについて","policyContent":"このツールは日常的な意見募集にご利用ください。共有する権利のある内容だけを掲載し、質問、選択肢、説明を通じて個人のプライバシーに関わる情報を収集しないでください。投票リンクは転送できるため、公開情報として扱ってください。","policyStorage":"名前の入力は不要です。サーバーには投票ごとに各回答と認証情報のハッシュ値が保存されます。ゲストの認証情報と履歴はブラウザに保存されるため、端末の変更やサイトデータの消去により、重複投票が生じる場合があります。投票結果は、実名による本人確認が必要な正式な採決には適しません。","policyControl":"投票後に回答を変更することはできません。リンクを持っている人は、作成者が設定した公開時期に従って集計結果を確認できます。作成者は「自分の投票」から投票を早めに終了したり、削除したりできます。ブラウザのデータを消去してもサーバー上の記録は自動では削除されず、管理用の認証情報は失われます。","report":"通報や削除の依頼は、投票リンクと理由を添えて{contact}までお送りください。ブラウザの認証情報は送らないでください。","contact":"サイト管理者"}</script>
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap head">
+      <a class="brand" href="#create"><img src="/mark.svg" width="42" height="42" alt=""><span>Hachile <b>Vote</b></span></a>
+      <nav aria-label="メインナビゲーション">
+        <a href="#create" id="nav-create" aria-current="page"><i data-icon="SquarePen"></i>投票を作る</a>
+        <a href="#mine" id="nav-mine"><i data-icon="History"></i>自分の投票</a>
+      </nav>
+      <div class="toolbar">
+        <label class="language" title="言語">
+          <i data-icon="Globe"></i>
+          <span aria-hidden="true">日本語</span>
+          <i data-icon="ChevronDown"></i>
+          <select id="language" aria-label="言語" autocomplete="off">
+            <option lang="zh-CN" value="/">简体中文</option>
+            <option lang="zh-TW" value="/fz/">繁體中文</option>
+            <option lang="en" value="/en/">English</option>
+            <option lang="ja" value="/ja/" selected>日本語</option>
+            <option lang="ko" value="/ko/">한국어</option>
+            <option lang="de" value="/de/">Deutsch</option>
+            <option lang="fr" value="/fr/">Français</option>
+            <option lang="it" value="/it/">Italiano</option>
+          </select>
+        </label>
+        <button class="plain" id="help" aria-label="使い方"><i data-icon="CircleHelp"></i><span>使い方</span></button>
+        <span class="rule"></span>
+        <button class="plain icon-btn" id="theme" aria-label="ダークモードに切り替え"><i data-icon="Moon"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="create" class="workspace">
+      <form id="composer" class="panel" novalidate>
+        <div class="form-head">
+          <h1>投票の作成<span class="rays" aria-hidden="true"></span></h1>
+          <button type="button" class="template-btn" id="templates"><i data-icon="LayoutTemplate"></i>テンプレートを使う<i data-icon="ChevronDown"></i></button>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <label for="title">投票タイトル <span class="required">*</span></label>
+            <button type="button" class="text-action" id="add-description" aria-expanded="false" aria-controls="description"><i data-icon="Plus"></i>説明を追加</button>
+          </div>
+          <div class="input-row">
+            <input id="title" name="title" required maxlength="100" placeholder="例：週末は何をする？" autocomplete="off">
+            <span class="counter" id="title-length">0 / 100</span>
+          </div>
+          <textarea id="description" rows="3" maxlength="1000" placeholder="投票の背景や補足を入力（任意）" aria-label="投票の説明" hidden></textarea>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <span id="choices-label" class="label">選択肢 <span class="required">*</span></span>
+            <div class="segment" role="group" aria-label="選択方法">
+              <button type="button" aria-pressed="true" id="single"><i data-icon="CircleCheckBig"></i>単一選択</button>
+              <button type="button" aria-pressed="false" id="multiple"><i data-icon="SquareCheckBig"></i>複数選択</button>
+            </div>
+          </div>
+          <div id="options" role="group" aria-labelledby="choices-label"></div>
+          <div class="option-actions">
+            <button type="button" id="add-option"><i data-icon="Plus"></i>選択肢を追加</button>
+            <button type="button" id="bulk"><i data-icon="ListPlus"></i>一括追加</button>
+          </div>
+          <div id="limit-row" class="setting" hidden>
+            <label for="limit"><i data-icon="ListChecks"></i>選択数の上限</label>
+            <div class="select"><select id="limit" aria-label="選択数の上限"></select><i data-icon="ChevronDown"></i></div>
+          </div>
+        </div>
+        <div class="settings">
+          <div class="setting">
+            <label for="deadline"><i data-icon="Clock3"></i>締切</label>
+            <div class="select"><select id="deadline">
+              <option value="0">期限なし</option>
+              <option value="1">1時間後</option>
+              <option value="24">1日後</option>
+              <option value="72">3日後</option>
+              <option value="168">7日後</option>
+              <option value="custom">日時を指定</option>
+            </select><i data-icon="ChevronDown"></i></div>
+          </div>
+          <input type="datetime-local" id="custom-time" aria-label="締切日時（現地時間）" hidden>
+          <div class="setting">
+            <label for="visibility"><i data-icon="ChartNoAxesColumn"></i>結果の公開</label>
+            <div class="select"><select id="visibility">
+              <option value="live">リアルタイム</option>
+              <option value="end">終了後に公開</option>
+            </select><i data-icon="ChevronDown"></i></div>
+          </div>
+        </div>
+        <p class="small warning">リンクを持っている人は誰でも投票を閲覧・転送できます。機密情報や個人のプライバシーに関わる情報は入力しないでください。 <button type="button" id="vote-notice" aria-controls="vote-terms">利用規約とプライバシーについて</button></p>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="primary" id="publish"><i data-icon="Send"></i>作成して共有</button>
+          <button type="button" id="reset" class="secondary"><i data-icon="RotateCcw"></i>リセット</button>
+        </div>
+      </form>
+      <aside class="preview" id="preview" aria-label="ライブプレビュー">
+        <div class="preview-heading">
+          <h2><i data-icon="Eye"></i>ライブプレビュー</h2>
+          <button type="button" class="icon-btn" id="expand" aria-label="プレビューを拡大" title="プレビューを拡大"><i data-icon="Maximize2"></i></button>
+        </div>
+        <div class="preview-art"><img src="/ballot.webp" width="780" height="520" fetchpriority="high" alt=""></div>
+        <div class="ballot" id="sample"></div>
+        <p class="preview-note"><i data-icon="ShieldCheck"></i>プレビューでの投票は集計されません</p>
+      </aside>
+    </div>
+    <section id="mine" class="panel narrow" aria-label="自分の投票" hidden></section>
+    <section id="poll" class="narrow" aria-label="投票の詳細" hidden></section>
+    <noscript>投票の作成や参加には JavaScript を有効にしてください。</noscript>
+  </main>
+  <details class="wrap" id="vote-terms">
+    <summary>投票の利用規約とプライバシーについて</summary>
+    <p>このツールは日常的な意見募集にご利用ください。共有する権利のある内容だけを掲載し、質問、選択肢、説明を通じて個人のプライバシーに関わる情報を収集しないでください。投票リンクは転送できるため、公開情報として扱ってください。</p>
+    <p>名前の入力は不要です。サーバーには投票ごとに各回答と認証情報のハッシュ値が保存されます。ゲストの認証情報と履歴はブラウザに保存されるため、端末の変更やサイトデータの消去により、重複投票が生じる場合があります。投票結果は、実名による本人確認が必要な正式な採決には適しません。</p>
+    <p>投票後に回答を変更することはできません。リンクを持っている人は、作成者が設定した公開時期に従って集計結果を確認できます。作成者は「自分の投票」から投票を早めに終了したり、削除したりできます。ブラウザのデータを消去してもサーバー上の記録は自動では削除されず、管理用の認証情報は失われます。</p>
+    <p>通報や削除の依頼は、投票リンクと理由を添えて<a href="mailto:hejiale.ai@outlook.com">サイト管理者</a>までお送りください。ブラウザの認証情報は送らないでください。</p>
+  </details>
+  <footer class="wrap">© 2026 Hachile Vote</footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button id="dismiss" class="icon-btn" type="button" aria-label="閉じる"><i data-icon="X"></i></button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

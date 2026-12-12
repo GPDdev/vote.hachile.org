@@ -1,11 +1,9 @@
+import { m, fmt } from './i18n.js';
 import { byId, icon, element, button, dialog, modal, confirmAction, ballotHeader, choicesForm } from './ui.js';
 
-const templates = [
-  { icon: 'MapPin', name: '团建去向', title: '周末团建去哪里？', options: ['户外露营', '桌游派对', '密室逃脱'] },
-  { icon: 'CalendarDays', name: '时间征集', title: '哪几个时段方便开会？', options: ['周五晚上', '周六上午', '周六下午', '周日晚上'], multiple: true },
-  { icon: 'Utensils', name: '聚餐选择', title: '今天聚餐吃什么？', options: ['火锅', '烧烤', '家常菜'] },
-  { icon: 'Vote', name: '提案表决', title: '是否通过本次社群提案？', options: ['赞成', '反对', '弃权'] }
-];
+const templates = m.templates.map((template, i) => ({
+  ...template, icon: ['MapPin', 'CalendarDays', 'Utensils', 'Vote'][i], multiple: i === 1
+}));
 const composer = byId('composer');
 const title = byId('title');
 const desc = byId('description');
@@ -30,7 +28,7 @@ function descriptionExpanded(open) {
   desc.hidden = !open;
   const control = byId('add-description');
   control.setAttribute('aria-expanded', String(open));
-  control.replaceChildren(icon(open ? 'ChevronDown' : 'Plus'), open ? '收起描述' : desc.value ? '编辑描述' : '添加描述');
+  control.replaceChildren(icon(open ? 'ChevronDown' : 'Plus'), open ? m.hideDesc : desc.value ? m.editDesc : m.addDesc);
 }
 
 function draft() {
@@ -58,22 +56,22 @@ function preview(container) {
   const data = draft();
   const example = !data.title.trim() && !data.description.trim() && data.options.every(text => !text.trim()) && data.options.length === 3;
   const filled = data.options.filter(text => text.trim());
-  const options = filled.length >= 2 ? filled : data.options.map((value, i) => value.trim() || '选项 ' + (i + 1));
+  const options = filled.length >= 2 ? filled : data.options.map((value, i) => value.trim() || fmt('option', { n: i + 1 }));
   const poll = {
     ...data,
-    title: example ? templates[0].title : data.title.trim() || '投票标题',
+    title: example ? templates[0].title : data.title.trim() || m.title,
     options: example ? templates[0].options : options,
     maxChoices: Math.min(data.maxChoices || options.length, options.length),
     endsAt: deadlineISO(data)
   };
   function show(selected) {
     const form = choicesForm(poll, picks => {
-      const note = element('p', 'ballot-note', '试投成功，未计入正式结果');
-      const reset = button('重新试投', 'link', () => show(picks), 'RotateCcw');
+      const note = element('p', 'ballot-note', m.trialDone);
+      const reset = button(m.trialAgain, 'link', () => show(picks), 'RotateCcw');
       container.replaceChildren(ballotHeader(poll), note, reset);
     }, selected);
     container.replaceChildren(ballotHeader(poll), form);
-    if (poll.hideResults) container.append(element('p', 'small', '投票结束后公布结果'));
+    if (poll.hideResults) container.append(element('p', 'small', m.hidden));
   }
   show(example ? [0] : []);
 }
@@ -90,16 +88,16 @@ function updateRows(max = limit.value) {
   const count = list.children.length;
   for (const [index, row] of [...list.children].entries()) {
     const input = row.querySelector('input');
-    input.placeholder = '选项 ' + (index + 1);
+    input.placeholder = fmt('option', { n: index + 1 });
     input.setAttribute('aria-label', input.placeholder);
-    row.querySelector('.handle').setAttribute('aria-label', '拖动或用方向键调整' + input.placeholder);
+    row.querySelector('.handle').setAttribute('aria-label', fmt('reorder', { n: index + 1 }));
     const remove = row.querySelector('.delete-option');
-    remove.setAttribute('aria-label', '删除' + input.placeholder);
+    remove.setAttribute('aria-label', fmt('remove', { n: index + 1 }));
     remove.disabled = count <= 2;
   }
   byId('add-option').disabled = count >= 20;
-  limit.replaceChildren(new Option('不限项数', ''));
-  for (let i = 2; i < count; i++) limit.add(new Option(i + ' 项', String(i)));
+  limit.replaceChildren(new Option(m.anyLimit, ''));
+  for (let i = 2; i < count; i++) limit.add(new Option(fmt('limitCount', { n: i }), String(i)));
   limit.value = Number(max) < count && Number(max) >= 2 ? String(max) : '';
   sync();
 }
@@ -111,7 +109,7 @@ function appendOption(value = '') {
   input.autocomplete = 'off';
   input.value = value;
   const handle = button('', 'icon-btn handle', null, 'GripVertical');
-  handle.title = '拖动排序，也可使用上下方向键';
+  handle.title = m.drag;
   handle.onkeydown = event => {
     const up = event.key === 'ArrowUp';
     if (!up && event.key !== 'ArrowDown') return;
@@ -181,18 +179,18 @@ function hasDraft() {
 function validPoll() {
   const data = draft();
   const question = clean(data.title);
-  if (!question) return showError('请输入投票标题。', title);
+  if (!question) return showError(m.noTitle, title);
   const options = [];
   for (const input of inputs()) {
     const value = clean(input.value);
     if (!value) continue;
-    if (options.includes(value)) return showError('选项不能重复，请修改相同的内容。', input);
+    if (options.includes(value)) return showError(m.duplicate, input);
     options.push(value);
   }
-  if (options.length < 2) return showError('请填写至少两个不同的选项。', inputs().find(input => !input.value.trim()));
+  if (options.length < 2) return showError(m.tooFew, inputs().find(input => !input.value.trim()));
   const endsAt = deadlineISO(data);
   if (data.deadline !== '0' && (!endsAt || Date.parse(endsAt) <= Date.now())) {
-    return showError('请选择晚于当前时间的截止时间。', time);
+    return showError(m.future, time);
   }
   return {
     title: question, description: desc.value.trim(), options, multiple, endsAt,
@@ -205,17 +203,17 @@ function bulkAdd() {
   const area = element('textarea');
   area.rows = 7;
   area.maxLength = 2200;
-  area.placeholder = '每行一个选项，最多 20 项';
-  area.setAttribute('aria-label', '批量选项');
-  const hint = element('p', 'small', '已有内容会保留，空行和重复项会自动跳过。');
+  area.placeholder = m.bulkHint;
+  area.setAttribute('aria-label', m.bulkLabel);
+  const hint = element('p', 'small', m.bulkInfo);
   const message = element('p', 'error');
   message.setAttribute('role', 'alert');
-  const submit = button('添加选项', 'primary', () => {
+  const submit = button(m.addOption, 'primary', () => {
     const existing = inputs().map(input => clean(input.value)).filter(Boolean);
     const values = [...new Set([...existing, ...area.value.split(/\r?\n/).map(clean).filter(Boolean)])];
-    if (values.length <= new Set(existing).size) message.textContent = '请输入新选项。';
-    else if (values.length > 20) message.textContent = '合计最多可添加 20 项。';
-    else if (values.some(value => value.length > 100)) message.textContent = '每个选项最多 100 个字符。';
+    if (values.length <= new Set(existing).size) message.textContent = m.bulkEmpty;
+    else if (values.length > 20) message.textContent = m.tooMany;
+    else if (values.some(value => value.length > 100)) message.textContent = m.tooLong;
     else {
       list.replaceChildren();
       values.forEach(appendOption);
@@ -225,8 +223,8 @@ function bulkAdd() {
     }
   });
   const actions = element('div', 'actions');
-  actions.append(button('取消', 'secondary', () => modal.close()), submit);
-  dialog('批量添加选项', area, hint, message, actions);
+  actions.append(button(m.cancel, 'secondary', () => modal.close()), submit);
+  dialog(m.bulkTitle, area, hint, message, actions);
   area.focus();
 }
 
@@ -238,7 +236,7 @@ export function initEditor(create) {
     const items = templates.map(template => {
       const control = button('', 'template', () => {
         const apply = () => { load(template); modal.close(); title.focus(); };
-        if (hasDraft()) confirmAction('使用模板？', '当前内容和设置将被模板替换。', '使用模板', apply);
+        if (hasDraft()) confirmAction(m.useTemplate, m.replaceDraft, m.templateBtn, apply);
         else apply();
       }, template.icon);
       const copy = element('span', '', template.name);
@@ -246,7 +244,7 @@ export function initEditor(create) {
       control.append(copy);
       return control;
     });
-    dialog('选择模板', ...items);
+    dialog(m.chooseTemplate, ...items);
   };
   byId('add-description').onclick = () => {
     descriptionExpanded(desc.hidden);
@@ -260,13 +258,13 @@ export function initEditor(create) {
   };
   byId('bulk').onclick = bulkAdd;
   byId('reset').onclick = () => {
-    if (hasDraft()) confirmAction('重置投票？', '将清空已填写的内容并恢复默认设置。', '确认重置', () => load());
+    if (hasDraft()) confirmAction(m.resetPoll, m.resetInfo, m.resetConfirm, () => load());
     else title.focus();
   };
   byId('expand').onclick = () => {
     const card = element('div', 'ballot');
     preview(card);
-    dialog('投票预览', card, element('p', 'small', '试投不会计入结果。'));
+    dialog(m.pollPreview, card, element('p', 'small', m.trialInfo));
   };
   byId('single').onclick = () => { setMode(false); sync(); };
   byId('multiple').onclick = () => { setMode(true); sync(); };
@@ -278,7 +276,7 @@ export function initEditor(create) {
     if (!data) return;
     composer.inert = true;
     publish.disabled = true;
-    publish.textContent = '正在创建…';
+    publish.textContent = m.creating;
     try {
       await create(data, deadline.value);
       load();
@@ -287,7 +285,7 @@ export function initEditor(create) {
     } finally {
       composer.inert = false;
       publish.disabled = false;
-      publish.replaceChildren(icon('Send'), '创建并分享');
+      publish.replaceChildren(icon('Send'), m.publish);
     }
   };
 }
