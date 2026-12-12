@@ -69,6 +69,19 @@ button:active:not(:disabled), .button:active { transform: translateY(1px); }
 .plain { padding: 8px; color: var(--body); font-size: 14px; font-weight: 500; }
 .rule { height: 18px; width: 1px; background: var(--border); }
 #theme .icon { width: 21px; height: 21px; }
+.ug-account { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; font-size: 13px; }
+.ug-account:empty { display: none; }
+.ug-account button { padding: 9px 10px; color: var(--body); }
+.ug-account button:hover:not(:disabled) { background: var(--soft); }
+.ug-account .ug-login, .ug-account .ug-import { background: var(--tint); color: var(--accent); }
+.ug-user { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 9em; font-weight: 600; color: var(--accent); }
+.ug-status { color: var(--muted); }
+@media (min-width: 901px) {
+  .head:has(.ug-account:not(:empty)) nav { position: static; transform: none; margin: 0 auto; }
+  .head:has(.ug-user) #help span { display: none; }
+  .ug-account { max-width: 310px; margin-left: 12px; }
+  .ug-account:has(.ug-import) .ug-user { max-width: 8em; }
+}
 
 /* Compose */
 main.wrap { margin-top: clamp(28px, 4.8vh, 54px); }
@@ -205,6 +218,19 @@ select { display: block; border-radius: 8px; text-align: right; appearance: none
 .actions .back { margin-right: auto; color: var(--body); }
 .actions .secondary { min-height: 40px; padding: 8px 13px; font-size: 14px; background: var(--surface); }
 .actions .icon { width: 17px; }
+#poll > .actions { margin-bottom: 0; }
+#poll-bookmark span { font-size: 19px; line-height: 1; }
+#poll-bookmark[aria-pressed=true] { color: var(--accent); border-color: var(--accent); background: var(--tint); }
+.save-notice { text-align: right; margin: 10px 0 16px; }
+.saved-links { margin-bottom: 18px; }
+.saved-links h2 { font-size: 20px; }
+.saved-links h2 span { color: var(--accent); }
+.saved-empty { color: var(--body); background: var(--soft); font-size: 14px; padding: 14px; border-radius: 12px; }
+.saved-list { margin-top: 18px; }
+.saved-row { padding-block: 15px; }
+.saved-row:last-child { padding-bottom: 0; }
+.saved-row a { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.saved-row button { flex: none; min-height: 40px; }
 .status { color: #167d61; background: #e1f8ed; }
 .status.closed { color: var(--muted); background: var(--soft); }
 .owner-tools { border-top: 1px solid var(--line); margin-top: 25px; padding-top: 18px; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
@@ -276,6 +302,10 @@ dialog::backdrop { background: #1919315c; backdrop-filter: blur(4px); }
   .head nav { gap: 20px; }
 }
 @media (max-width: 900px) {
+  .head:has(.ug-account:not(:empty)) { display: grid; grid-template-columns: 1fr auto; height: auto; padding-top: 10px; row-gap: 6px; }
+  .head:has(.ug-account:not(:empty)) nav { grid-column: 1 / -1; grid-row: 2; height: 48px; }
+  .head:has(.ug-account:not(:empty)) nav a { justify-content: center; flex: 1; height: 100%; }
+  .ug-account { grid-column: 1 / -1; grid-row: 3; justify-content: center; border-top: 1px solid var(--line); padding: 8px 0; }
   .wrap { width: min(650px, calc(100% - 36px)); }
   .workspace { grid-template-columns: minmax(0,1fr); }
   .head { height: 68px; }
@@ -289,6 +319,12 @@ dialog::backdrop { background: #1919315c; backdrop-filter: blur(4px); }
   .preview-art { min-height: 190px; flex-basis: 190px; }
 }
 @media (max-width: 640px) {
+  .save-notice { text-align: left; }
+  #poll .actions { gap: 6px; }
+  #poll .actions .secondary { gap: 5px; padding-inline: 9px; }
+  #poll .back { font-size: 14px; gap: 4px; }
+  .ug-user { max-width: 7em; }
+  .ug-account button { padding-inline: 8px; }
   .head { display: grid; height: auto; grid-template-columns: 1fr auto; padding-top: 12px; row-gap: 6px; }
   .head nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; gap: 0; }
   .head nav a { flex: 1; height: 50px; justify-content: center; }
@@ -326,6 +362,8 @@ dialog::backdrop { background: #1919315c; backdrop-filter: blur(4px); }
   footer.wrap { padding-bottom: 70px; }
 }
 @media (max-width: 370px) {
+  .ug-account:has(.ug-import) .ug-user { max-width: 5.5em; }
+  #poll .actions .back .icon { display: none; }
   .panel, .preview { padding-inline: 13px; }
   .segment button { padding-inline: 7px; }
   #bulk { padding-inline: 10px; }

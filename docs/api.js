@@ -119,6 +119,12 @@ export async function createPoll(data, deadline) {
   }
 }
 
+// A saved link must not create a voter token, read local credentials or change history.
+export async function previewPoll(id) {
+  const { title, closed, createdAt } = await request('/' + id);
+  return { title, closed, createdAt };
+}
+
 export async function fetchPoll(id) {
   const headers = {};
   try { headers['X-Voter-Token'] = voterToken(); } catch {}

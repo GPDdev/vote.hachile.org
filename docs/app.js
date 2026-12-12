@@ -3,7 +3,8 @@ import {
   notify, formatTime, ballotHeader, choicesForm
 } from './ui.js';
 import { initEditor } from './editor.js';
-import { createPoll, fetchPoll, vote, closePoll, deletePoll, historyEntries } from './api.js';
+import { createPoll, fetchPoll, vote, closePoll, deletePoll, historyEntries } from './api.js?v=unigun';
+import { pollBookmark, showBookmarks, saveNotice } from './bookmarks.js';
 
 const detail = byId('poll');
 const mine = byId('mine');
@@ -166,6 +167,7 @@ function renderPoll(poll) {
   document.title = poll.title + ' | Hachile Vote';
   const actions = element('div', 'actions');
   actions.append(link('我的投票', '#mine', 'button back', 'ArrowLeft'),
+    pollBookmark(poll.id),
     button('分享投票', 'secondary', () => share(poll), 'Link2'));
   const card = element('div', 'panel ballot');
   card.append(ballotHeader(poll));
@@ -208,7 +210,7 @@ function renderPoll(poll) {
     }
   }
   if (poll.owner) card.append(ownerTools(poll));
-  detail.replaceChildren(actions, card);
+  detail.replaceChildren(actions, saveNotice(), card);
   if (poll.closed) return;
 
   // Keep an in-progress selection intact when other participants vote.
@@ -275,6 +277,7 @@ function route() {
     else nav.removeAttribute('aria-current');
   }
   window.scrollTo(0, 0);
+  showBookmarks(current === 'mine');
   if (current === 'poll') {
     detail.replaceChildren(element('p', 'ballot-note', '正在打开投票…'));
     openPoll(hash.slice(6));
