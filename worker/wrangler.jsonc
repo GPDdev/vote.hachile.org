@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hachile-vote-api",
+  "main": "index.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "vote-api.hachile.org", "custom_domain": true }],
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "hachile-vote",
+    "database_id": "c96deb68-73c4-4467-9377-0659adaaf0d4",
+    "migrations_dir": "migrations"
+  }],
+  "ratelimits": [
+    { "name": "CREATIONS", "namespace_id": "486102", "simple": { "limit": 8, "period": 60 } },
+    { "name": "WRITES", "namespace_id": "486103", "simple": { "limit": 90, "period": 60 } }
+  ]
+}

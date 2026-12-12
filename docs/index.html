@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6950ee">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="用 Hachile Vote 发起匿名投票，设置单选或多选、截止时间和结果可见性，生成链接分享给社群。">
+  <title>发起投票 | Hachile Vote</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try { if (localStorage.getItem('vote:theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
+  </script>
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap head">
+      <a class="brand" href="#create"><img src="mark.svg" width="42" height="42" alt=""><span>Hachile <b>Vote</b></span></a>
+      <nav aria-label="主导航">
+        <a href="#create" id="nav-create" aria-current="page"><i data-icon="SquarePen"></i>发起投票</a>
+        <a href="#mine" id="nav-mine"><i data-icon="History"></i>我的投票</a>
+      </nav>
+      <div class="toolbar">
+        <button class="plain" id="help" aria-label="使用帮助"><i data-icon="CircleHelp"></i><span>使用帮助</span></button>
+        <span class="rule"></span>
+        <button class="plain icon-btn" id="theme" aria-label="切换到深色模式"><i data-icon="Moon"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="create" class="workspace">
+      <form id="composer" class="panel" novalidate>
+        <div class="form-head">
+          <h1>创建投票<span class="rays" aria-hidden="true"></span></h1>
+          <button type="button" class="template-btn" id="templates"><i data-icon="LayoutTemplate"></i>使用模板<i data-icon="ChevronDown"></i></button>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <label for="title">投票标题 <span class="required">*</span></label>
+            <button type="button" class="text-action" id="add-description" aria-expanded="false" aria-controls="description"><i data-icon="Plus"></i>添加描述</button>
+          </div>
+          <div class="input-row">
+            <input id="title" name="title" required maxlength="100" placeholder="例如：周末团建去哪里？" autocomplete="off">
+            <span class="counter" id="title-length">0 / 100</span>
+          </div>
+          <textarea id="description" rows="3" maxlength="1000" placeholder="补充投票背景或说明（选填）" aria-label="投票描述" hidden></textarea>
+        </div>
+        <div class="field">
+          <div class="label-row">
+            <span id="choices-label" class="label">投票选项 <span class="required">*</span></span>
+            <div class="segment" role="group" aria-label="选择方式">
+              <button type="button" aria-pressed="true" id="single"><i data-icon="CircleCheckBig"></i>单选</button>
+              <button type="button" aria-pressed="false" id="multiple"><i data-icon="SquareCheckBig"></i>多选</button>
+            </div>
+          </div>
+          <div id="options" role="group" aria-labelledby="choices-label"></div>
+          <div class="option-actions">
+            <button type="button" id="add-option"><i data-icon="Plus"></i>添加选项</button>
+            <button type="button" id="bulk"><i data-icon="ListPlus"></i>批量添加</button>
+          </div>
+          <div id="limit-row" class="setting" hidden>
+            <label for="limit"><i data-icon="ListChecks"></i>最多可选</label>
+            <div class="select"><select id="limit" aria-label="最多可选"></select><i data-icon="ChevronDown"></i></div>
+          </div>
+        </div>
+        <div class="settings">
+          <div class="setting">
+            <label for="deadline"><i data-icon="Clock3"></i>截止时间</label>
+            <div class="select"><select id="deadline">
+              <option value="0">不限制</option>
+              <option value="1">1 小时后</option>
+              <option value="24">1 天后</option>
+              <option value="72">3 天后</option>
+              <option value="168">7 天后</option>
+              <option value="custom">自定义时间</option>
+            </select><i data-icon="ChevronDown"></i></div>
+          </div>
+          <input type="datetime-local" id="custom-time" aria-label="自定义截止时间（本地时间）" hidden>
+          <div class="setting">
+            <label for="visibility"><i data-icon="ChartNoAxesColumn"></i>结果可见性</label>
+            <div class="select"><select id="visibility">
+              <option value="live">实时可见</option>
+              <option value="end">结束后可见</option>
+            </select><i data-icon="ChevronDown"></i></div>
+          </div>
+        </div>
+        <p class="error" id="form-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button type="submit" class="primary" id="publish"><i data-icon="Send"></i>创建并分享</button>
+          <button type="button" id="reset" class="secondary"><i data-icon="RotateCcw"></i>重置</button>
+        </div>
+      </form>
+      <aside class="preview" id="preview" aria-label="实时预览">
+        <div class="preview-heading">
+          <h2><i data-icon="Eye"></i>实时预览</h2>
+          <button type="button" class="icon-btn" id="expand" aria-label="放大预览" title="放大预览"><i data-icon="Maximize2"></i></button>
+        </div>
+        <div class="preview-art"><img src="ballot.webp" width="780" height="520" fetchpriority="high" alt=""></div>
+        <div class="ballot" id="sample"></div>
+        <p class="preview-note"><i data-icon="ShieldCheck"></i>预览中的投票不会计入结果</p>
+      </aside>
+    </div>
+    <section id="mine" class="panel narrow" aria-label="我的投票" hidden></section>
+    <section id="poll" class="narrow" aria-label="投票详情" hidden></section>
+    <noscript>请启用 JavaScript 以创建和参与投票。</noscript>
+  </main>
+  <footer class="wrap"><span>© 2026 <a href="https://hachile.org/">Hachile</a></span><a href="https://github.com/GPDdev/vote.hachile.org">GitHub</a></footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button id="dismiss" class="icon-btn" type="button" aria-label="关闭"><i data-icon="X"></i></button></div>
+    <div id="dialog-body"></div>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script defer src="https://site.hachile.org/guide/embed-v1.js" integrity="sha384-Jwi9i9OC1APZ2h+zSwaFtfD6y4o9ZO8B/gTj1KJpLCWQmmEM4Kt9HVjHb44LIB/c" crossorigin="anonymous" referrerpolicy="origin"></script>
+</body>
+</html>
