@@ -86,6 +86,7 @@
             </select><i data-icon="ChevronDown"></i></div>
           </div>
         </div>
+        <p style="font-size:.9rem;line-height:1.6">拿到链接的人都能查看并转发投票。请勿填写敏感信息。<button type="button" class="plain" id="vote-notice" aria-controls="vote-terms" style="font:inherit;text-decoration:underline">使用条款与隐私说明</button></p>
         <p class="error" id="form-error" role="alert" hidden></p>
         <div class="form-actions">
           <button type="submit" class="primary" id="publish"><i data-icon="Send"></i>创建并分享</button>
@@ -106,6 +107,13 @@
     <section id="poll" class="narrow" aria-label="投票详情" hidden></section>
     <noscript>请启用 JavaScript 以创建和参与投票。</noscript>
   </main>
+  <details class="wrap" id="vote-terms" style="padding:1rem 0;line-height:1.7;font-size:.92rem">
+    <summary style="cursor:pointer">投票使用条款与隐私说明</summary>
+    <p>本工具用于日常意见征集。请只发布有权分享的内容，不要在问题、选项或描述中收集个人隐私。投票链接可以转发，请按公开信息处理。</p>
+    <p>无需填写姓名。服务端按投票保存选票和凭据哈希。访客凭据和历史记录保存在浏览器中，换设备或清除站点数据可能导致重复投票。结果不适用于需要实名核验的正式表决。</p>
+    <p>投票提交后无法改票。持有链接的人可以按发起人设定的时间查看汇总结果。发起人可在“我的投票”中提前结束或删除投票。清除浏览器数据不会自动删除服务器记录，还会使管理凭据丢失。</p>
+    <p>如需举报或申请删除，请将投票链接和原因发给 <a style="color:inherit;text-decoration:underline" href="mailto:hejiale.ai@outlook.com">维护者</a>。请勿发送浏览器凭据。另见<a href="https://site.hachile.org/terms/" style="color:inherit;text-decoration:underline">站点通用条款</a>。</p>
+  </details>
   <footer class="wrap"><span>© 2026 <a href="https://hachile.org/">Hachile</a></span><a href="https://github.com/GPDdev/vote.hachile.org">GitHub</a></footer>
   <dialog id="dialog" aria-labelledby="dialog-title">
     <div class="dialog-head"><h2 id="dialog-title"></h2><button id="dismiss" class="icon-btn" type="button" aria-label="关闭"><i data-icon="X"></i></button></div>
